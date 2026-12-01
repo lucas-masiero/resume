@@ -18,6 +18,8 @@
     "url": {
       "$ref": "#/$defs/url"
     },
+    "tagline": { "$ref": "#/$defs/text" },
+    "coreUrl": { "$ref": "#/$defs/url" },
     "founded": {
       "type": "object",
       "properties": {

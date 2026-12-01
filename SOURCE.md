@@ -21,6 +21,7 @@ transcription and portrait. Its SHA-256 is
 The employment and academic dates carried forward are still for the author's
 review.
 
-`data/core/organization.json` records the Cohesian snapshot’s Git provenance. The former CV's personal
-Cohesian tooling and book attributions live in Git history for the later
-contribution review.
+`data/core/organization.json` records the Cohesian snapshot’s Git provenance.
+Profile owns the personal Cohesian role and contributions. These draw from the
+previous portfolio account of the publishing architecture and the current
+Workit, Glyph, Typy, K-Graph, and Essays sources.

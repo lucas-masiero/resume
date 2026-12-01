@@ -248,6 +248,41 @@
     }
   ],
   "organization": {
-    "id": "cohesian"
+    "id": "cohesian",
+    "role": "Founder, software engineer and author",
+    "contribution": {
+      "paragraphs": [
+        "Founded Cohesian and designed its publishing architecture."
+      ],
+      "bullets": [
+        "Designed three independent static sites. Core feeds the Gateway. Tools and Essays each own a Front catalog, and their sites build from reviewed snapshots with stable publication IDs.",
+        "Built Workit, a Go CLI that manages a hierarchy of namespaces and Git repositories through a Workit index.",
+        "Built Glyph to turn flat Markdown into themed, portable HTML with static and interactive SVG. I use it for Structural Information Compression, a visual research paper on information structures.",
+        "Built K-Graph around composable Topic, Chapter, and Lecture nodes for books and existing graph-based editions. I maintain Typy, a Go toolkit for layered errors, optional values, and pointer helpers.",
+        "I author research papers and develop educational books. Papers are my current focus, and the introductory books have public teasers while their full editions are in preparation."
+      ],
+      "links": [
+        {
+          "label": "Architecture",
+          "href": "https://github.com/cohesian/arch"
+        },
+        {
+          "label": "Workit",
+          "href": "https://github.com/cohesian-tools/workit"
+        },
+        {
+          "label": "Glyph",
+          "href": "https://github.com/cohesian-tools/glyph"
+        },
+        {
+          "label": "Typy",
+          "href": "https://github.com/cohesian-tools/typy"
+        },
+        {
+          "label": "Structural Information Compression",
+          "href": "https://github.com/cohesian-essays/structural-information-compression"
+        }
+      ]
+    }
   }
 }

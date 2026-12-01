@@ -43,13 +43,14 @@ class ResumeBuildTests(unittest.TestCase):
         self.assertEqual(list(main), ["Professional Experience", "Projects", "Organization", "Education"])
         self.assertEqual(len(main["Professional Experience"][0]["bullets"]), 6)
         self.assertEqual(len(main["Projects"]), 1)
-        self.assertEqual(main["Organization"][0]["subtitle"], "Founder")
+        self.assertEqual(main["Organization"][0]["subtitle"], profile["organization"]["role"])
         organization = builder.read_json(root / builder.ORGANIZATION_PATH)
         summary = " ".join(main["Organization"][0]["paragraphs"])
         for tool in organization["how"]["tools"]["dailyUse"]:
             self.assertIn(f"https://github.com/{tool['repository']}", summary)
         self.assertIn("Essays focuses on papers.", summary)
         self.assertIn("Funds pilots puzzle books.", summary)
+        self.assertIn("Tools Front and Essays Front feed their own sites.", summary)
         self.assertEqual(main["Education"][-1]["title"], "Independent Study")
         self.assertIn("Concurrency in Go", main["Education"][-1]["bullets"][1])
 

@@ -127,6 +127,8 @@ def fetch(workspace):
         "id": "cohesian",
         "name": gateway["name"],
         "url": gateway["url"],
+        "tagline": principles["identity"][0],
+        "coreUrl": gateway["links"]["core"],
         "founded": {"by": founding[1], "when": founding[2]},
         "what": gateway["description"],
         "why": {"purpose": purpose[0], "principles": principles["principles"]},

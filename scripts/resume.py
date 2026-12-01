@@ -89,7 +89,8 @@ def project_entry(project):
 
 
 def compile_cv(profile, organization):
-    if profile["organization"]["id"] != organization["id"]:
+    affiliation = profile["organization"]
+    if affiliation["id"] != organization["id"]:
         raise ValueError("Profile organization ID does not match its organization data")
 
     personal = profile["personalData"]
@@ -152,10 +153,16 @@ def compile_cv(profile, organization):
     product = how["funds"].get("initialProduct")
     if product and product["status"] == "pilot":
         activity.append(f"Funds pilots {product['kind']}.")
-    if activity:
+    contribution = affiliation.get("contribution")
+    if contribution:
+        topology = "Core feeds Gateway. Tools Front and Essays Front feed their own sites."
+        organization_entry["paragraphs"] = [" ".join([
+            organization["what"], *contribution["paragraphs"], topology, *activity,
+        ])]
+    elif activity:
         organization_entry["paragraphs"] = [" ".join(organization_entry["paragraphs"] + activity)]
     if organization["founded"]["by"] == person["name"]:
-        organization_entry["subtitle"] = "Founder"
+        organization_entry["subtitle"] = affiliation.get("role", "Founder")
         organization_entry["period"] = f"{organization['founded']['when']} - Present"
 
     languages = ", ".join(f"{item['name']} ({item['proficiency']})" for item in personal["languages"])
@@ -190,7 +197,10 @@ def dependencies(root):
 
 
 def pdf_fingerprint(root, data):
-    files = {"resume": json_bytes(data), "theme": (root / "cfg.toml").read_bytes()}
+    files = {
+        "resume": json_bytes(data), "theme": (root / "cfg.toml").read_bytes(),
+        "profile": (root / PROFILE_PATH).read_bytes(), "organization": (root / ORGANIZATION_PATH).read_bytes(),
+    }
     if data["person"].get("profile_pic"):
         files["portrait"] = local_file(root, data["person"]["profile_pic"].removeprefix("../")).read_bytes()
     return {name: hashlib.sha256(content).hexdigest() for name, content in files.items()}

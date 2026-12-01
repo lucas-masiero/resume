@@ -4,6 +4,8 @@
   "id": "cohesian",
   "name": "Cohesian",
   "url": "https://cohesian.org",
+  "tagline": "Structural emergence from local compositional rules.",
+  "coreUrl": "https://github.com/cohesian/core/blob/main/PRINCIPLES.md",
   "founded": {
     "by": "Lucas Masiero",
     "when": "March 2026"

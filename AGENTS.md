@@ -2,12 +2,11 @@
 
 Read README.md and SOURCE.md. Edit data/core/profile.json as the source of
 personal facts. Preserve grounded employment and education details and the
-scope of implemented and planned work. Profile owns a Cohesian ID reference.
+scope of implemented and planned work. Profile owns the Cohesian ID reference, personal role, and contributions.
 
 Refresh data/core/organization.json with python3 scripts/resume.py
 fetch-organization. The fetch follows the committed ws-organization index
-and records the source revisions. The portfolio owns its presentation, and
-personal Cohesian contributions are a later authoring task.
+and records the source revisions. The portfolio owns its presentation.
 
 Run python3 scripts/resume.py check, python3 scripts/resume.py build, and
 python3 -m unittest discover -s tests. Keep the generated data/resume.json

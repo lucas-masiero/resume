@@ -267,6 +267,53 @@
       "properties": {
         "id": {
           "const": "cohesian"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "contribution": {
+          "type": "object",
+          "properties": {
+            "paragraphs": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "bullets": {
+              "type": "array",
+              "minItems": 1,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "links": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "href": {
+                    "$ref": "#/$defs/url"
+                  }
+                },
+                "required": [
+                  "label",
+                  "href"
+                ],
+                "additionalProperties": false
+              }
+            }
+          },
+          "required": [
+            "paragraphs",
+            "bullets",
+            "links"
+          ],
+          "additionalProperties": false
         }
       },
       "required": [

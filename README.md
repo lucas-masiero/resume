@@ -2,14 +2,13 @@
 
 | File | Role |
 | --- | --- |
-| [`data/core/profile.json`](data/core/profile.json) | Personal data, professional experience under `job`, education and technical practice, HomeSolution, and the Cohesian reference. |
+| [`data/core/profile.json`](data/core/profile.json) | Personal data, professional experience under `job`, education and technical practice, HomeSolution, the Cohesian role, and personal contributions. |
 | [`data/core/organization.json`](data/core/organization.json) | Cohesian's identity, purpose, tools, publications, Funds, and Git provenance. |
 | [`data/resume.json`](data/resume.json) | Generated native Resumy CV assembled from the two core files. |
 
 Profile keeps technical skills, LeetCode practice, university studies, and
 independent reading under `education`. The `organization.id` in Profile links
-to the organization file. The CV entry presents Cohesian's purpose, daily-use
-tools, editorial focus, and Funds pilot.
+to the organization file. The CV entry presents Cohesian's publishing architecture, daily-use tools, editorial focus, and Funds pilot. The full personal contributions live in Profile for reuse by the portfolio.
 The portrait path in Profile is relative to the repository root.
 
 ## CV layout
@@ -23,8 +22,7 @@ The portrait path in Profile is relative to the repository root.
 
 Resumy CV v1 lets each section specify its placement. `data/resume.json`
 can be passed directly to Resumy with `resumy cv --config cfg.toml --data
-data/resume.json`. The portfolio's current importer expects the older v2
-format and root path. Its migration can use the two files in `data/core/`.
+data/resume.json`. The portfolio consumes both core files and the verified PDF.
 
 ## Validate and build
 
@@ -45,7 +43,7 @@ organization data, the portrait, and the theme in `cfg.toml`.
 
 - `output/pdf/lucas-masiero-resume.pdf` is the themed CV.
 - `output/pdf/lucas-masiero-resume.json` is the exact native JSON used by the PDF.
-- `output/pdf/resume-source.json` records hashes of the native JSON, theme, and portrait.
+- `output/pdf/resume-source.json` records hashes of the core files, native JSON, theme, and portrait.
 
 ## Refresh Cohesian
 
@@ -54,7 +52,7 @@ index and reads the Git revisions of Cohesian Core, Gateway, Architecture,
 and Funds Architecture. Each source records its repository, commit, and path.
 Arch supplies tool roles, the Essays focus, publication workflows, and Funds
 details. The Funds overview also retains the original Spanish wording from its
-source. Personal founder contributions are a separate authoring task.
+source. Edit personal founder contributions in `data/core/profile.json`.
 
 ```sh
 python3 scripts/resume.py fetch-organization
