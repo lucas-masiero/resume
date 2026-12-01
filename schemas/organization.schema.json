@@ -74,13 +74,45 @@
       "type": "object",
       "properties": {
         "gateway": {
-          "$ref": "#/$defs/domain"
+          "$ref": "#/$defs/domain",
+          "unevaluatedProperties": false
         },
         "tools": {
-          "$ref": "#/$defs/domain"
+          "$ref": "#/$defs/domain",
+          "properties": {
+            "dailyUse": { "$ref": "#/$defs/toolList" },
+            "maintained": { "$ref": "#/$defs/toolList" },
+            "usageTransitions": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "repository": { "$ref": "#/$defs/repository" },
+                  "status": { "$ref": "#/$defs/text" },
+                  "purpose": { "$ref": "#/$defs/text" },
+                  "remainingUse": { "$ref": "#/$defs/text" }
+                },
+                "required": ["repository", "status"],
+                "additionalProperties": false
+              }
+            }
+          },
+          "unevaluatedProperties": false
         },
         "essays": {
-          "$ref": "#/$defs/domain"
+          "$ref": "#/$defs/domain",
+          "properties": {
+            "kinds": {
+              "type": "array",
+              "items": { "$ref": "#/$defs/essayKind" },
+              "minItems": 1,
+              "uniqueItems": true
+            },
+            "currentFocus": { "$ref": "#/$defs/essayKind" },
+            "introductoryBooks": { "$ref": "#/$defs/text" },
+            "completeMonograph": { "$ref": "#/$defs/text" }
+          },
+          "unevaluatedProperties": false
         },
         "publication": {
           "type": "object",
@@ -97,6 +129,18 @@
             },
             "publicScope": {
               "$ref": "#/$defs/text"
+            },
+            "glyph": {
+              "type": "object",
+              "properties": {
+                "tool": { "$ref": "#/$defs/text" },
+                "source": { "$ref": "#/$defs/text" },
+                "build": { "$ref": "#/$defs/text" },
+                "output": { "$ref": "#/$defs/text" },
+                "example": { "$ref": "#/$defs/repository" }
+              },
+              "required": ["tool", "source", "build", "output", "example"],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -120,6 +164,28 @@
             },
             "summary": {
               "$ref": "#/$defs/text"
+            },
+            "purpose": { "$ref": "#/$defs/text" },
+            "initialProduct": {
+              "type": "object",
+              "properties": {
+                "kind": { "$ref": "#/$defs/text" },
+                "status": { "$ref": "#/$defs/text" },
+                "referencePipeline": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "repository": { "$ref": "#/$defs/repository" },
+                      "output": { "$ref": "#/$defs/text" }
+                    },
+                    "required": ["repository", "output"],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": ["kind", "status", "referencePipeline"],
+              "additionalProperties": false
             }
           },
           "required": [
@@ -211,9 +277,21 @@
         "repository",
         "sourceRepository",
         "contract"
-      ],
-      "additionalProperties": false
+      ]
     },
+    "toolList": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "repository": { "$ref": "#/$defs/repository" },
+          "purpose": { "$ref": "#/$defs/text" }
+        },
+        "required": ["repository", "purpose"],
+        "additionalProperties": false
+      }
+    },
+    "essayKind": { "enum": ["book", "paper"] },
     "source": {
       "type": "object",
       "properties": {

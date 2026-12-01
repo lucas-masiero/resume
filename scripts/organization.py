@@ -62,7 +62,7 @@ def fetch(workspace):
     gateway = json.loads(read("gateway", repositories["gateway"], "site.json"))
     identity = read("identity", core, "introduction.md")
     principles = json.loads(read("principles", core, "principles.json"))
-    funds = read("funds", "cohesian-funds/arch", "README.md")
+    funds = read("funds", repositories.get("fundsArch", "cohesian-funds/arch"), "README.md")
 
     identity = " ".join(identity.split())
     founding = re.search(r"founded by (.+?) in ([A-Z][a-z]+ \d{4})\.", identity)
@@ -73,7 +73,7 @@ def fetch(workspace):
     funds_summary = " ".join(funds_body.split("\n\n", 1)[0].split())
     if not funds_summary:
         raise ValueError("Cohesian Funds README is missing its introduction")
-    generator = "cohesian-funds/generator-bk"
+    generator = repositories.get("fundsBookGenerator", "cohesian-funds/generator-bk")
     if generator not in checkouts:
         raise ValueError(f"Repository is absent from ws-organization: {generator}")
 
@@ -93,18 +93,34 @@ def fetch(workspace):
             "sourceRepository": source_repository,
             "contract": edge["contract"],
         }
+    for domain, fields in (
+        ("tools", ("dailyUse", "maintained", "usageTransitions")),
+        ("essays", ("kinds", "currentFocus", "introductoryBooks", "completeMonograph")),
+    ):
+        details = arch.get(domain, {})
+        how[domain].update({field: details[field] for field in fields if field in details})
+
     publication = arch["publicationPipeline"]
     how["publication"] = {
         "authoring": publication["source"],
         "pipeline": [publication["merge"], *publication["convert"]],
         "publicScope": publication["publicScope"],
     }
+    if "glyph" in publication:
+        how["publication"]["glyph"] = publication["glyph"]
     how["funds"] = {
         "architectureRepository": sources["funds"]["repository"],
         "generatorRepository": generator,
         "language": "es",
         "summary": funds_summary,
     }
+    if "funds" in arch:
+        funds_details = arch["funds"]
+        initial_product = funds_details["initialProduct"]
+        how["funds"]["purpose"] = funds_details["purpose"]
+        how["funds"]["initialProduct"] = {
+            field: initial_product[field] for field in ("kind", "status", "referencePipeline")
+        }
     return {
         "$schema": "../../schemas/organization.schema.json",
         "schemaVersion": 1,

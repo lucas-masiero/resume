@@ -137,6 +137,23 @@ def compile_cv(profile, organization):
         "title": f"[{organization['name']}]({organization['url']})",
         "paragraphs": [organization["what"], organization["why"]["purpose"]],
     }
+    how = organization["how"]
+    activity = []
+    tool_links = []
+    for tool in how["tools"].get("dailyUse", []):
+        repository = tool["repository"]
+        name = repository.rsplit("/", 1)[1].title()
+        tool_links.append(f"[{name}](https://github.com/{repository})")
+    if tool_links:
+        names = " and ".join(filter(None, (", ".join(tool_links[:-1]), tool_links[-1])))
+        activity.append(f"Develops {names}.")
+    if focus := how["essays"].get("currentFocus"):
+        activity.append(f"Essays focuses on {focus}s.")
+    product = how["funds"].get("initialProduct")
+    if product and product["status"] == "pilot":
+        activity.append(f"Funds pilots {product['kind']}.")
+    if activity:
+        organization_entry["paragraphs"] = [" ".join(organization_entry["paragraphs"] + activity)]
     if organization["founded"]["by"] == person["name"]:
         organization_entry["subtitle"] = "Founder"
         organization_entry["period"] = f"{organization['founded']['when']} - Present"

@@ -41,28 +41,89 @@
       "url": "https://tools.cohesian.org",
       "repository": "cohesian-tools/site",
       "sourceRepository": "cohesian-tools/front",
-      "contract": "single-domain tool catalog, schemas and assets"
+      "contract": "single-domain tool catalog, schemas and assets",
+      "dailyUse": [
+        {
+          "repository": "cohesian-tools/workit",
+          "purpose": "Manage indexed workspaces of Git repositories and namespaces."
+        },
+        {
+          "repository": "cohesian-tools/glyph",
+          "purpose": "Convert flat Markdown to themed portable HTML with static and interactive SVG and optional PDF export."
+        }
+      ],
+      "maintained": [
+        {
+          "repository": "cohesian-tools/typy",
+          "purpose": "Go toolkit for layered errors, optional and nullable values, and pointer helpers."
+        }
+      ],
+      "usageTransitions": [
+        {
+          "repository": "cohesian-tools/k-graph",
+          "status": "gradual transition",
+          "remainingUse": "Topic, Chapter, and Lecture composition for books and existing K-Graph editions."
+        },
+        {
+          "repository": "cohesian-tools/loci",
+          "status": "personal use being phased out",
+          "purpose": "Python/Manim tooling for educational animations."
+        }
+      ]
     },
     "essays": {
       "url": "https://essays.cohesian.org",
       "repository": "cohesian-essays/site",
       "sourceRepository": "cohesian-essays/front",
-      "contract": "single-domain essay catalog, schemas, shelves and publication assets"
+      "contract": "single-domain essay catalog, schemas, shelves and publication assets",
+      "kinds": [
+        "book",
+        "paper"
+      ],
+      "currentFocus": "paper",
+      "introductoryBooks": "Full editions are in preparation. Teasers are public.",
+      "completeMonograph": "Compositional Morphodynamics"
     },
     "publication": {
-      "authoring": "canonical dir@2 MD graph in each essay repository",
+      "authoring": "canonical dir@2 Markdown graph for K-Graph editions",
       "pipeline": [
         "MD graph -> MD full",
         "MD full -> HTML full",
         "HTML full -> PDF full"
       ],
-      "publicScope": "books: teasers only; papers: complete authorized edition"
+      "publicScope": "introductory books: teasers; selected monograph and papers: authorized complete editions in available formats",
+      "glyph": {
+        "tool": "@cohesian-tools/glyph",
+        "source": "flat Markdown under gly/ with an ordered index in .glyph/config.toml",
+        "build": "glyph dist",
+        "output": "themed portable HTML with static and interactive SVG",
+        "example": "cohesian-essays/structural-information-compression"
+      }
     },
     "funds": {
       "architectureRepository": "cohesian-funds/arch",
       "generatorRepository": "cohesian-funds/generator-bk",
       "language": "es",
-      "summary": "Cohesian Funds agrupa proyectos que pueden sostener parte del trabajo de Cohesian con ingresos propios. La primera línea explora la producción de libros de lógica a partir de puzzles verificables y contenido editorial."
+      "summary": "Cohesian Funds se ocupa de la sustentabilidad financiera de Cohesian. Agrupa proyectos pequeños que pueden sostener parte del trabajo de la organización con ingresos propios. La primera línea explora la producción de libros de lógica a partir de puzzles verificables y contenido editorial.",
+      "purpose": "Support Cohesian's financial sustainability through small products with their own revenue, aiming to contribute to infrastructure, maintenance and development costs.",
+      "initialProduct": {
+        "kind": "puzzle books",
+        "status": "pilot",
+        "referencePipeline": [
+          {
+            "repository": "cohesian-tools/gridy",
+            "output": "validated JSON puzzles and solutions"
+          },
+          {
+            "repository": "cohesian-tools/gridy-svg",
+            "output": "themed SVG grids for puzzles and solutions"
+          },
+          {
+            "repository": "cohesian-tools/k-graph",
+            "output": "assembled manuscript and answer key in the reference architecture"
+          }
+        ]
+      }
     }
   },
   "sources": {
@@ -73,7 +134,7 @@
     },
     "architecture": {
       "repository": "cohesian/arch",
-      "revision": "722503cc229475a4d8da010469e4ac5254c5994e",
+      "revision": "afe92f2a1ef16f2dcfc7bea7097160c034b7dc4e",
       "path": "architecture.json"
     },
     "gateway": {
@@ -93,7 +154,7 @@
     },
     "funds": {
       "repository": "cohesian-funds/arch",
-      "revision": "252bbc3afc8b8e75a8cb312b70a2f561cd5a4cbc",
+      "revision": "85c726839d3636d6a8afa2879676fe07fa1ba3f1",
       "path": "README.md"
     }
   }

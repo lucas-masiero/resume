@@ -3,12 +3,13 @@
 | File | Role |
 | --- | --- |
 | [`data/core/profile.json`](data/core/profile.json) | Personal data, professional experience under `job`, education and technical practice, HomeSolution, and the Cohesian reference. |
-| [`data/core/organization.json`](data/core/organization.json) | Cohesian's identity, purpose, architecture, Funds, and Git provenance. |
+| [`data/core/organization.json`](data/core/organization.json) | Cohesian's identity, purpose, tools, publications, Funds, and Git provenance. |
 | [`data/resume.json`](data/resume.json) | Generated native Resumy CV assembled from the two core files. |
 
 Profile keeps technical skills, LeetCode practice, university studies, and
 independent reading under `education`. The `organization.id` in Profile links
-to the organization file, which supplies the brief Cohesian entry in the CV.
+to the organization file. The CV entry presents Cohesian's purpose, daily-use
+tools, editorial focus, and Funds pilot.
 The portrait path in Profile is relative to the repository root.
 
 ## CV layout
@@ -51,8 +52,9 @@ organization data, the portrait, and the theme in `cfg.toml`.
 The refresh command traverses the committed `ws-organization/.workit.toml`
 index and reads the Git revisions of Cohesian Core, Gateway, Architecture,
 and Funds Architecture. Each source records its repository, commit, and path.
-Funds retains the wording from its Spanish source. The organization description
-and personal founder contributions can be developed during the Cohesian review.
+Arch supplies tool roles, the Essays focus, publication workflows, and Funds
+details. The Funds overview also retains the original Spanish wording from its
+source. Personal founder contributions are a separate authoring task.
 
 ```sh
 python3 scripts/resume.py fetch-organization
