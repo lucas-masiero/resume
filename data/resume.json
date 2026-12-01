@@ -1,0 +1,240 @@
+{
+  "schema_version": 1,
+  "person": {
+    "name": "Lucas Masiero",
+    "headline": "Backend Software Engineer | Go & Python | Systems Design & Developer Tools",
+    "email": "lucasmasiero38@gmail.com",
+    "phone": "+54 9 11 4167-7861",
+    "profile_pic": "../assets/profile.png",
+    "links": [
+      {
+        "label": "Portfolio",
+        "url": "https://lucas-masiero-portfolio.lnm98.chatgpt.site"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/lucas-masiero-45723114b/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/lucas-masiero"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Profile",
+      "placement": "sidebar",
+      "paragraphs": [
+        "Greater Buenos Aires, Argentina",
+        "Go/Python software engineer with production experience in Mercado Libre Fulfillment Inbounds, freelance integrations, and corporate Go instruction. I design evolvable systems through composition, explicit contracts, and clear responsibility boundaries, using graph models to reason about dependencies, local interactions, and overall behavior.",
+        "English (C1)"
+      ]
+    },
+    {
+      "title": "Technical Skills",
+      "placement": "sidebar",
+      "entries": [
+        {
+          "title": "Backend",
+          "paragraphs": [
+            "Go (primary), Python, Rust, Django, FastAPI, Node.js"
+          ]
+        },
+        {
+          "title": "Frontend",
+          "paragraphs": [
+            "JavaScript, TypeScript, React, Vanilla JavaScript"
+          ]
+        },
+        {
+          "title": "Databases",
+          "paragraphs": [
+            "PostgreSQL, Redis, MongoDB, MySQL, SQLite, Neo4j, Josly (lightweight JSON store)"
+          ]
+        },
+        {
+          "title": "Infrastructure",
+          "paragraphs": [
+            "Docker, Docker Compose, Kubernetes"
+          ]
+        },
+        {
+          "title": "Cloud",
+          "paragraphs": [
+            "Fury, Cloudflare Workers / Pages, Heroku"
+          ]
+        },
+        {
+          "title": "Delivery & Operations",
+          "paragraphs": [
+            "Git, GitHub Actions, Jenkins, CI/CD, Staged rollouts, Observability, On-call response"
+          ]
+        },
+        {
+          "title": "Systems",
+          "paragraphs": [
+            "REST APIs, Microservices, Monoliths, Go concurrency (goroutines/channels), Queues / jobs / workers, State machines"
+          ]
+        },
+        {
+          "title": "System Design",
+          "paragraphs": [
+            "Graph topologies, Set/category theory, Composite trees, ER/UML, Explicit contracts, Responsibility/knowledge boundaries, Replaceable infrastructure, Coupling/evolution trade-offs"
+          ]
+        },
+        {
+          "title": "Engineering Practices",
+          "paragraphs": [
+            "Strategy, Composite, Decorator, Middleware, Testing, Error handling"
+          ]
+        },
+        {
+          "title": "AI-assisted Engineering",
+          "paragraphs": [
+            "Architecture guidance, Task decomposition, Agent skills, Bounded context, Database MCP connections and permissions, Human code review and validation"
+          ]
+        },
+        {
+          "title": "Tools & Publishing",
+          "paragraphs": [
+            "Python libraries / CLIs, Schema validation, Versioned packages, Layered configuration, Astro, Markdown, Jupyter, Quarto, Rendering pipelines"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LeetCode Practice",
+      "placement": "sidebar",
+      "entries": [
+        {
+          "title": "[LeetCode](https://github.com/lucas-masiero/leetcode)",
+          "subtitle": "Personal learning project",
+          "bullets": [
+            "Practiced algorithms and data structures in Python/Jupyter and Go, including recursion, dynamic programming, trees and heaps."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Interests",
+      "placement": "sidebar",
+      "paragraphs": [
+        "Chess, Tango logic puzzles, Rocket League, mathematics, physics, and quantum mechanics."
+      ]
+    },
+    {
+      "title": "Professional Experience",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "Software Engineer - Mercado Libre",
+          "period": "Mar 2025 - Feb 2026",
+          "bullets": [
+            "Designed and implemented Go APIs for Fulfillment Inbounds: shipment data, historical records, state-machine workflows, warehouse receptions, and jobs for data cleanup and migration.",
+            "Supported shipment tracking from seller pickup or drop-off through warehouse reception across Argentina, Brazil, Chile, Colombia, Mexico, Peru, and Uruguay, including cross-border trade flows.",
+            "Applied Strategy, Composite, and Decorator patterns and middleware; maintained unit, integration, end-to-end, and smoke tests.",
+            "Worked with GitHub Actions/Jenkins release pipelines and Fury deployments, using platform-managed queues, jobs, workers, and service metrics.",
+            "Investigated service behavior through observability metrics and upstream/downstream microservice dependency maps; participated in on-call incident response.",
+            "Planned migrations and staged rollouts, evaluated technical trade-offs, and delivered changes through pull requests, code reviews, Jira, and collaborative technical planning."
+          ],
+          "subtitle": "Full-time | Fulfillment Inbounds | Hybrid",
+          "location": "Latin America"
+        },
+        {
+          "title": "Bootcamp Instructor - Alkemy",
+          "period": "Oct 2024 - Mar 2025",
+          "bullets": [
+            "Taught classes of 30 students, covering Git, Go web applications, databases, and testing through interactive coding sessions."
+          ],
+          "subtitle": "Remote Go instruction"
+        },
+        {
+          "title": "Go Bootcamp Instructor - Digital House",
+          "period": "Jun 2022 - May 2024",
+          "bullets": [
+            "Taught Go and computer-science fundamentals in four-month cohorts of 60 students for corporate clients, including Mercado Libre.",
+            "Defined training content with client software experts, iterated course materials, and recorded technical videos covering Git, web applications, databases, and testing."
+          ],
+          "subtitle": "Remote corporate training"
+        },
+        {
+          "title": "Freelance Software Developer - NOUNOU client assignments",
+          "period": "2020 - 2021",
+          "bullets": [
+            "Built a simple provider-facing interface and a workflow for provider-specific invoicing and location lookup through Google Maps API.",
+            "Used Django, Docker/Docker Compose, Redis caching, and Heroku; explored later frontend iterations in React and alternative backend prototypes in FastAPI and Go.",
+            "Built a Python invoicing script using authenticated AFIP XML web services and PDF generation.",
+            "Built a telephone-call transcription CLI to launch jobs on a client-provided remote computer; integrated Google speech services and configured service access/credentials through the Google Cloud console."
+          ],
+          "subtitle": "Client web development and automation"
+        }
+      ]
+    },
+    {
+      "title": "Projects",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "[HomeSolution Research Pipeline](https://github.com/lucas-masiero/pj-homesolution)",
+          "subtitle": "Independent software project",
+          "bullets": [
+            "Built a Python workflow to research household professionals. A coordinator delegates computer use, HTML-to-JSON/evidence extraction, rule-based profiling, and review analysis through scoped context/result contracts and scripted input/output checks.",
+            "Josly validates records, revisions/history, provenance, snapshots, and status; input/prompt/context hashes flag missing/completed/stale work. Markdown/PDF reports use snapshots/manifests separately from canonical storage. Gasfitter workflow implemented; other trades need rubrics. Ranking/additional caching planned."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Organization",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "[Cohesian](https://cohesian.org)",
+          "paragraphs": [
+            "An independent educational and research organization exploring relations, composition, structure, and scale.",
+            "Cohesian complements step-by-step reasoning with structural and relational thinking."
+          ],
+          "subtitle": "Founder",
+          "period": "March 2026 - Present"
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "UBA - Licenciatura en Sistemas",
+          "paragraphs": [
+            "Approximately 60% of the program completed; degree not completed."
+          ]
+        },
+        {
+          "title": "UBA - Business Administration & Accounting",
+          "period": "2016 - 2022",
+          "paragraphs": [
+            "Approximately 95% of studies completed; degree not completed."
+          ]
+        },
+        {
+          "title": "UTN - Information Systems Engineering",
+          "period": "Sep 2026 - Present",
+          "paragraphs": [
+            "Enrolled; pursuing the formal engineering degree."
+          ]
+        },
+        {
+          "title": "Independent Study",
+          "period": "2021 - Present",
+          "bullets": [
+            "_Introduction to Algorithms (CLRS)_ — Approximately 50% read. Covered algorithms, data structures, exercises, and LeetCode-style practice.",
+            "_Concurrency in Go_ by Katherine Cox-Buday — Read in full. Applied goroutines and channels in personal Go utilities.",
+            "_Enterprise Integration Patterns_ and _Designing Data-Intensive Applications, 2nd Edition_ — Substantial reading on messaging, reliability, scalability, and design trade-offs.",
+            "Studied Big O/Omega/Theta, graph, set, and category theory, discrete math, linear algebra, calculus, probability."
+          ]
+        }
+      ]
+    }
+  ]
+}

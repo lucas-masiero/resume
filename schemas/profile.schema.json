@@ -1,0 +1,347 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume Profile",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "#/$defs/text"
+    },
+    "schemaVersion": {
+      "const": 2
+    },
+    "personalData": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "headline": {
+          "$ref": "#/$defs/text"
+        },
+        "location": {
+          "$ref": "#/$defs/text"
+        },
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
+        "phone": {
+          "$ref": "#/$defs/text"
+        },
+        "website": {
+          "type": "object",
+          "properties": {
+            "label": {
+              "$ref": "#/$defs/text"
+            },
+            "url": {
+              "$ref": "#/$defs/url"
+            }
+          },
+          "required": [
+            "label",
+            "url"
+          ],
+          "additionalProperties": false
+        },
+        "links": {
+          "type": "object",
+          "properties": {
+            "github": {
+              "$ref": "#/$defs/url"
+            },
+            "linkedin": {
+              "$ref": "#/$defs/url"
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        },
+        "portrait": {
+          "type": "string",
+          "pattern": "^assets/(?:[\\w.-]+/)*[\\w.-]+\\.(?:png|jpe?g|webp)$"
+        },
+        "languages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "proficiency": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "name",
+              "proficiency"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "interests": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "name",
+        "headline",
+        "location",
+        "summary",
+        "email",
+        "links",
+        "languages"
+      ],
+      "additionalProperties": false
+    },
+    "job": {
+      "type": "object",
+      "properties": {
+        "professionalExperience": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "role": {
+                "$ref": "#/$defs/text"
+              },
+              "organization": {
+                "$ref": "#/$defs/text"
+              },
+              "context": {
+                "$ref": "#/$defs/text"
+              },
+              "period": {
+                "$ref": "#/$defs/text"
+              },
+              "location": {
+                "$ref": "#/$defs/text"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/text"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "role",
+              "organization",
+              "period",
+              "details"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "professionalExperience"
+      ],
+      "additionalProperties": false
+    },
+    "education": {
+      "type": "object",
+      "properties": {
+        "technicalSkills": {
+          "type": "object",
+          "minProperties": 1,
+          "propertyNames": {
+            "$ref": "#/$defs/text"
+          },
+          "additionalProperties": {
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/text"
+            },
+            "minItems": 1
+          }
+        },
+        "practice": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/project"
+          },
+          "minItems": 0
+        },
+        "university": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": {
+                "$ref": "#/$defs/text"
+              },
+              "period": {
+                "$ref": "#/$defs/text"
+              },
+              "summary": {
+                "$ref": "#/$defs/text"
+              },
+              "details": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/text"
+                },
+                "minItems": 1
+              }
+            },
+            "required": [
+              "title"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        },
+        "independentStudy": {
+          "type": "object",
+          "properties": {
+            "period": {
+              "$ref": "#/$defs/text"
+            },
+            "books": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "titles": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/text"
+                    },
+                    "minItems": 1
+                  },
+                  "author": {
+                    "$ref": "#/$defs/text"
+                  },
+                  "notes": {
+                    "$ref": "#/$defs/text"
+                  }
+                },
+                "required": [
+                  "titles",
+                  "notes"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1
+            },
+            "topics": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            }
+          },
+          "required": [
+            "period",
+            "books"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "technicalSkills",
+        "practice",
+        "university",
+        "independentStudy"
+      ],
+      "additionalProperties": false
+    },
+    "projects": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/project"
+      },
+      "minItems": 1
+    },
+    "organization": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "const": "cohesian"
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "personalData",
+    "job",
+    "education",
+    "projects",
+    "organization"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "project": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "role": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "repositoryUrl": {
+          "$ref": "#/$defs/url"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        },
+        "visibility": {
+          "enum": [
+            "public",
+            "private"
+          ]
+        },
+        "details": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/text"
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "role",
+        "description",
+        "repositoryUrl",
+        "tags"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/]+[^\\s]*$"
+    }
+  }
+}

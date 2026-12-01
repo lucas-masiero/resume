@@ -1,0 +1,100 @@
+{
+  "$schema": "../../schemas/organization.schema.json",
+  "schemaVersion": 1,
+  "id": "cohesian",
+  "name": "Cohesian",
+  "url": "https://cohesian.org",
+  "founded": {
+    "by": "Lucas Masiero",
+    "when": "March 2026"
+  },
+  "what": "An independent educational and research organization exploring relations, composition, structure, and scale.",
+  "why": {
+    "purpose": "Cohesian complements step-by-step reasoning with structural and relational thinking.",
+    "principles": [
+      {
+        "name": "Relations",
+        "question": "What connects, constrains, or distinguishes the parts?"
+      },
+      {
+        "name": "Composition",
+        "question": "How do local relations combine?"
+      },
+      {
+        "name": "Structure",
+        "question": "What patterns, behavior, or invariants emerge in the whole?"
+      },
+      {
+        "name": "Scale",
+        "question": "How can a whole become a component in a larger system?"
+      }
+    ]
+  },
+  "how": {
+    "gateway": {
+      "url": "https://cohesian.org",
+      "repository": "cohesian/site",
+      "sourceRepository": "cohesian/core",
+      "contract": "principles.json reference"
+    },
+    "tools": {
+      "url": "https://tools.cohesian.org",
+      "repository": "cohesian-tools/site",
+      "sourceRepository": "cohesian-tools/front",
+      "contract": "single-domain tool catalog, schemas and assets"
+    },
+    "essays": {
+      "url": "https://essays.cohesian.org",
+      "repository": "cohesian-essays/site",
+      "sourceRepository": "cohesian-essays/front",
+      "contract": "single-domain essay catalog, schemas, shelves and publication assets"
+    },
+    "publication": {
+      "authoring": "canonical dir@2 MD graph in each essay repository",
+      "pipeline": [
+        "MD graph -> MD full",
+        "MD full -> HTML full",
+        "HTML full -> PDF full"
+      ],
+      "publicScope": "books: teasers only; papers: complete authorized edition"
+    },
+    "funds": {
+      "architectureRepository": "cohesian-funds/arch",
+      "generatorRepository": "cohesian-funds/generator-bk",
+      "language": "es",
+      "summary": "Cohesian Funds agrupa proyectos que pueden sostener parte del trabajo de Cohesian con ingresos propios. La primera línea explora la producción de libros de lógica a partir de puzzles verificables y contenido editorial."
+    }
+  },
+  "sources": {
+    "workspace": {
+      "repository": "cohesian/ws-organization",
+      "revision": "0cb5575f44c083cf70196ca370821472c2f5b679",
+      "path": ".workit.toml"
+    },
+    "architecture": {
+      "repository": "cohesian/arch",
+      "revision": "722503cc229475a4d8da010469e4ac5254c5994e",
+      "path": "architecture.json"
+    },
+    "gateway": {
+      "repository": "cohesian/site",
+      "revision": "3258712142a8771c6374ddcc71e623b99f018209",
+      "path": "site.json"
+    },
+    "identity": {
+      "repository": "cohesian/core",
+      "revision": "428492d45ed66147b9d2a00f796e0717f66848e3",
+      "path": "introduction.md"
+    },
+    "principles": {
+      "repository": "cohesian/core",
+      "revision": "428492d45ed66147b9d2a00f796e0717f66848e3",
+      "path": "principles.json"
+    },
+    "funds": {
+      "repository": "cohesian-funds/arch",
+      "revision": "252bbc3afc8b8e75a8cb312b70a2f561cd5a4cbc",
+      "path": "README.md"
+    }
+  }
+}

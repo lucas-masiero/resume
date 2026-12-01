@@ -1,37 +1,65 @@
 # Lucas Masiero — Resume
 
-resume.json is the sole authored CV input, using Resumy CV schema v2. It
-contains personal data, education/skills, work experience, projects and
-Authored Books. Keep personal facts and implemented/planned work grounded.
+| File | Role |
+| --- | --- |
+| [`data/core/profile.json`](data/core/profile.json) | Personal data, professional experience under `job`, education and technical practice, HomeSolution, and the Cohesian reference. |
+| [`data/core/organization.json`](data/core/organization.json) | Cohesian's identity, purpose, architecture, Funds, and Git provenance. |
+| [`data/resume.json`](data/resume.json) | Generated native Resumy CV assembled from the two core files. |
+
+Profile keeps technical skills, LeetCode practice, university studies, and
+independent reading under `education`. The `organization.id` in Profile links
+to the organization file, which supplies the brief Cohesian entry in the CV.
+The portrait path in Profile is relative to the repository root.
+
+## CV layout
+
+| Sidebar | Main column |
+| --- | --- |
+| Profile | Professional Experience |
+| Technical Skills | Projects |
+| LeetCode Practice | Organization |
+| Interests | Education |
+
+Resumy CV v1 lets each section specify its placement. `data/resume.json`
+can be passed directly to Resumy with `resumy cv --config cfg.toml --data
+data/resume.json`. The portfolio's current importer expects the older v2
+format and root path. Its migration can use the two files in `data/core/`.
 
 ## Validate and build
 
-Python 3.11+, ReportLab and Pillow are required. build.config.json selects
-the local Resumy source checkout. No Node.js or presentation framework is used.
+Install dependencies in a Python 3.11+ environment. `build.config.json`
+points to Resumy in the sibling `ws-organization` checkout.
 
 ```sh
+python3 -m pip install -r requirements.txt
 python3 scripts/resume.py check
 python3 scripts/resume.py build
-python3 scripts/resume.py pdf
 python3 -m unittest discover -s tests
 ```
 
-build validates the native CV and reuses an already current PDF/JSON pair.
-It regenerates when inputs changed; pdf explicitly renders again. cfg.toml
-owns formatting and assets/ owns the portrait. No other project metadata or
-source checkout, except the configured PDF engine, is read during generation.
+`check` validates the core documents and the assembled CV against their
+schemas. `build` reuses current artifacts and regenerates them when the
+rendered inputs change. `pdf` forces a fresh render. The build uses the saved
+organization data, the portrait, and the theme in `cfg.toml`.
 
-Versioned outputs:
+- `output/pdf/lucas-masiero-resume.pdf` is the themed CV.
+- `output/pdf/lucas-masiero-resume.json` is the exact native JSON used by the PDF.
+- `output/pdf/resume-source.json` records hashes of the native JSON, theme, and portrait.
 
-- output/pdf/lucas-masiero-resume.pdf
-- output/pdf/lucas-masiero-resume.json — exact JSON input to that PDF
-- output/pdf/resume-source.json — hashes of the JSON, theme and portrait
+## Refresh Cohesian
 
-Edit the root resume.json; the named output JSON is a generated input snapshot.
-The schema under schemas/ describes Resumy's intrinsic CV format. This repo
-owns only its native CV sources and artifacts, not a rendering/export contract
-for any website. Do not introduce presentation adapters or catalogs here.
+The refresh command traverses the committed `ws-organization/.workit.toml`
+index and reads the Git revisions of Cohesian Core, Gateway, Architecture,
+and Funds Architecture. Each source records its repository, commit, and path.
+Funds retains the wording from its Spanish source. The organization description
+and personal founder contributions can be developed during the Cohesian review.
 
-The CV keeps Go book coverage brief and describes Bookly Up's architecture
-edition in detail. Modules Implementation and Infrastructure remain planned.
-See SOURCE.md for the historical source and retained factual limits.
+```sh
+python3 scripts/resume.py fetch-organization
+python3 scripts/resume.py build
+```
+
+Use `--workspace` for a `ws-organization` checkout in a different location.
+`--check` verifies the saved organization data against the checked-out revisions.
+
+See [SOURCE.md](SOURCE.md) for the reconciliation with the portfolio.

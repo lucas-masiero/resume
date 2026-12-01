@@ -2,9 +2,9 @@
   "json.schemas": [
     {
       "fileMatch": [
-        "/resume.json"
+        "/data/resume.json"
       ],
-      "url": "./schemas/resumy-cv-v2.schema.json"
+      "url": "./schemas/resumy-cv-v1.schema.json"
     }
   ]
 }

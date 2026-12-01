@@ -1,0 +1,247 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fetched Cohesian Organization",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "$ref": "#/$defs/text"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "const": "cohesian"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "url": {
+      "$ref": "#/$defs/url"
+    },
+    "founded": {
+      "type": "object",
+      "properties": {
+        "by": {
+          "$ref": "#/$defs/text"
+        },
+        "when": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "by",
+        "when"
+      ],
+      "additionalProperties": false
+    },
+    "what": {
+      "$ref": "#/$defs/text"
+    },
+    "why": {
+      "type": "object",
+      "properties": {
+        "purpose": {
+          "$ref": "#/$defs/text"
+        },
+        "principles": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": {
+                "$ref": "#/$defs/text"
+              },
+              "question": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "required": [
+              "name",
+              "question"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1
+        }
+      },
+      "required": [
+        "purpose",
+        "principles"
+      ],
+      "additionalProperties": false
+    },
+    "how": {
+      "type": "object",
+      "properties": {
+        "gateway": {
+          "$ref": "#/$defs/domain"
+        },
+        "tools": {
+          "$ref": "#/$defs/domain"
+        },
+        "essays": {
+          "$ref": "#/$defs/domain"
+        },
+        "publication": {
+          "type": "object",
+          "properties": {
+            "authoring": {
+              "$ref": "#/$defs/text"
+            },
+            "pipeline": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/text"
+              },
+              "minItems": 1
+            },
+            "publicScope": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "authoring",
+            "pipeline",
+            "publicScope"
+          ],
+          "additionalProperties": false
+        },
+        "funds": {
+          "type": "object",
+          "properties": {
+            "architectureRepository": {
+              "$ref": "#/$defs/repository"
+            },
+            "generatorRepository": {
+              "$ref": "#/$defs/repository"
+            },
+            "language": {
+              "const": "es"
+            },
+            "summary": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "architectureRepository",
+            "generatorRepository",
+            "language",
+            "summary"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "gateway",
+        "tools",
+        "essays",
+        "publication",
+        "funds"
+      ],
+      "additionalProperties": false
+    },
+    "sources": {
+      "type": "object",
+      "properties": {
+        "workspace": {
+          "$ref": "#/$defs/source"
+        },
+        "gateway": {
+          "$ref": "#/$defs/source"
+        },
+        "identity": {
+          "$ref": "#/$defs/source"
+        },
+        "principles": {
+          "$ref": "#/$defs/source"
+        },
+        "architecture": {
+          "$ref": "#/$defs/source"
+        },
+        "funds": {
+          "$ref": "#/$defs/source"
+        }
+      },
+      "required": [
+        "workspace",
+        "gateway",
+        "identity",
+        "principles",
+        "architecture",
+        "funds"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "schemaVersion",
+    "id",
+    "name",
+    "url",
+    "founded",
+    "what",
+    "why",
+    "how",
+    "sources"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "repository": {
+      "type": "string",
+      "pattern": "^[\\w.-]+/[\\w.-]+$"
+    },
+    "domain": {
+      "type": "object",
+      "properties": {
+        "url": {
+          "$ref": "#/$defs/url"
+        },
+        "repository": {
+          "$ref": "#/$defs/repository"
+        },
+        "sourceRepository": {
+          "$ref": "#/$defs/repository"
+        },
+        "contract": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "url",
+        "repository",
+        "sourceRepository",
+        "contract"
+      ],
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "properties": {
+        "repository": {
+          "$ref": "#/$defs/repository"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "path": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "repository",
+        "revision",
+        "path"
+      ],
+      "additionalProperties": false
+    },
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/]+[^\\s]*$"
+    }
+  }
+}

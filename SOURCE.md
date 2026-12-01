@@ -1,36 +1,26 @@
-# Resume source and migration
+# Resume sources
 
-The supplied `lucas-masiero-resume.pdf` (three A4 pages) is a historical
-reference, not an assertion that every field remains current.
-SHA-256: `027174fe096d2b4dd3a56f8fcf7f182a0d49ee3da6621a406a154838da299dbb`.
-An earlier structured CV transcription matched its sections and text and
-was used to recover native Resumy v2 input without OCR.
+The personal portfolio's `content/portfolio.json` supplied the preferred
+wording and facts for the Profile. Work experience follows its four entries,
+including all six Mercado Libre details. Name, headline, location, email,
+GitHub, LinkedIn, the portfolio URL, toolkit labels, and HomeSolution's project
+notes also come from the portfolio. The systems-design description in the
+Profile is drawn from its About section.
 
-Experience dates, employers, responsibilities, education percentages and
-completion status, English C1, independent study and implementation limits are retained.
-The portrait is extracted unchanged from the supplied PDF image stream.
+The prior CV supplied the phone, portrait, interests, the Mercado Libre
+location, and additional skill groups. Its separate education dates,
+completion details, and independent-study notes agree with the flattened
+education descriptions in the portfolio. English C1 and the LeetCode practice
+summary are present in both sources. HomeSolution's gasfitter workflow is
+implemented. Other trades need rubrics, and ranking and additional caching
+remain planned.
 
-Projects now contains Cohesian, HomeSolution and LeetCode. Current project
-descriptions follow the user’s newer instructions and the local repositories. Cohesian
-explicitly credits Lucas as the creator of its tools and author of its books.
-Current tool namespaces and the current TLC k-graph/site behavior follow the
-local project READMEs and presentation packages. The user subsequently removed
-System Architecture Studies, Earlier Research
-& Technical Work and Other System Designs from the active CV. Authored Books
-now describes Introduction to Golang and Bookly Up: first edition architecture,
-with Modules Implementation and Infrastructure planned. The Bookly Up teaser,
-README and docs/EDITIONS.md support that scope; no implementation is claimed.
+The supplied three-page historical PDF was the source for the original CV
+transcription and portrait. Its SHA-256 is
+`027174fe096d2b4dd3a56f8fcf7f182a0d49ee3da6621a406a154838da299dbb`.
+The employment and academic dates carried forward are still for the author's
+review.
 
-LeetCode is a personal algorithms/data-structures practice repository, with
-Python/Jupyter notebooks and selected Go implementations confirmed locally.
-No solved-problem count, ranking, contest score or regular practice streak is claimed.
-
-No job after February 2026, new qualification, unverified outcome metric or
-completed implementation was inferred. Employment and academic dates carried
-from the older CV still need the author’s review. This is a reorganized draft for review,
-not a claim that the supplied employment history is exhaustive through today.
-
-
-resume.json remains the sole editable CV input. The PDF and its identically
-named JSON snapshot under output/pdf/ are native outputs. Presentation and
-field selection are outside this repository.
+`data/core/organization.json` records the Cohesian snapshot’s Git provenance. The former CV's personal
+Cohesian tooling and book attributions live in Git history for the later
+contribution review.
