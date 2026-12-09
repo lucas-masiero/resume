@@ -1,0 +1,173 @@
+{
+  "schemaVersion": 1,
+  "organizations": [
+    {
+      "id": "microships",
+      "name": "Microships",
+      "tagline": "Software Engineered as Circuitry",
+      "role": "Founder, Systems Architect & Principal Engineer (Cohesian)",
+      "links": [
+        {
+          "label": "microships.org",
+          "href": "https://microships.org"
+        },
+        {
+          "label": "studio.microships.org",
+          "href": "https://studio.microships.org"
+        },
+        {
+          "label": "store.microships.org",
+          "href": "https://store.microships.org"
+        }
+      ],
+      "document": "organizations/microships.md",
+      "overview": {
+        "what": "An end-to-end software engineering ecosystem for designing, assembling, documenting, and running standardized microservices modeled as electronic integrated circuits — spanning a formal protocol (**MSP**), a declarative schematic language & WASM rendering engine (**MSN**), an independent multi-tool CLI suite (**SDK**), and a production SaaS workbench (**Hosted Studio**).",
+        "why": "Modern microservice architectures often suffer from implicit boundaries, tangled infrastructure coupling, and documentation that drifts away from implementation. Microships makes ports, component contracts, dependencies, and composition explicit from architectural schematic down to runtime wiring.",
+        "how": "Separated the ecosystem into four decoupled domains (**Core**, **SDK**, **Studio**, **Store**) coordinated by a multi-repo operational workspace (`Workit`) and a self-describing architecture model (`arch/`). Built every SDK instrument to run standalone under a shared local root (`~/.msp/`) with zero vendor lock-in, while reusing the exact same Go/WASM engine and TypeScript microfrontend inside the hosted commercial platform."
+      },
+      "highlights": [
+        {
+          "title": "Protocol, DSL & Deterministic Rendering Engine (`msp`, `msn`, `msn-engine`)",
+          "markdown": "- Authored **MSP (`v0.1.1`)**, a formal architectural specification modeling microservices as $m = (I, C, O)$ (IN provided contracts, CORE flows/rules, OUT required ports bound through a single composition root).\n- Designed **MSN (Microship Schematic Notation, `v0.2.0`)**, a versioned declarative DSL supporting typed circuit components, flow traces, controller wrappers, and fractal scaled sub-grids (`scale: iso | aniso | expand`, sparse `1000×1000` grids).\n- Engineered **`msn-engine`** in pure Go stdlib (zero external dependencies): custom lexer/parser, semantic validator, weighted A* orthogonal PCB channel router with pin spreading and crossing bridges, theme/palette engine, and SVG renderer compiled to both native Go and paired **multi-version WebAssembly** bundles (`v0.2.0` + frozen `v0.1.0`) verified for byte-for-byte parity."
+        },
+        {
+          "title": "Reusable Microfrontend & Hosted SaaS Workbench (`msn-studio`, `studio-site`)",
+          "markdown": "- Built **`msn-studio` (`v0.2.0`)**, a framework-agnostic TypeScript 3×1 microfrontend (`<msn-studio>` Custom Element + Web Worker WASM adapter) with live multi-version engine switching, 50,000× fractional vector zoom, a Scale Navigator HUD, live theme/style customization, and SVG/PNG export.\n- Architected and shipped **Hosted Studio (`studio.microships.org`, `v0.2.1`)** as a dual-target **Astro 6 SSR** application (`@astrojs/node` locally, `@astrojs/cloudflare` in production) adhering strictly to hexagonal $m = (I, C, O)$ boundaries:\n  - **Auth & Security:** Firebase Auth (Google + Email/Password with enforced email verification) verified via Google RS256 JWKS using Web Standards Crypto (`crypto.subtle`) and `HttpOnly` sessions.\n  - **Billing & Entitlements:** Polar.sh Merchant of Record (trials, subscriptions, pre-authenticated Customer Portal, idempotent `HMAC-SHA256` Standard Webhooks, fail-closed UTC entitlement checks with boundary resync).\n  - **Protected Asset Delivery:** Multi-version private **Cloudflare R2** WASM delivery gated by authenticated server routes (`Cache-Control: private, no-store`), never exposed in static build assets.\n  - **Environments & Ops:** Strict `local` / `stage` / `production` isolation with fail-fast guards, Cloudflare Zero Trust–shielded staging (`studio-stage.microships.org`), dedicated staging Firebase project, and config-driven environment tooling."
+        },
+        {
+          "title": "Standalone SDK CLI Suite & Distributed Documentation (`msdk`, `msa`, `msu`, `msd`)",
+          "markdown": "- **`msdk` (`v0.1.0`):** Pure Go stdlib package manager installing, pinning, switching (`use`), updating, and verifying (`doctor` with SHA-256 checksums) independent SDK tools under `~/.msp/bin/` and `~/.msp/msdk/` without becoming a runtime dependency.\n- **`msa` (`v0.1.0`):** Pure Go stdlib assembly CLI + reusable `pkg/msa` library implementing language-agnostic `.msa/` workspaces (`config.toml`, `environment/`, `secrets/`, and `[entries]`/`[outros]` TOML port profiling) plus offline hexagonal Go project scaffolding (`msa layout go`, `msa library go`).\n- **`msu` (`v0.1.1`):** Zero-dependency Node.js CLI managing local multi-version `msn-engine` + `msn-studio` bundles under `~/.msp/msu/`, an offline loopback Live workbench (`msu studio live`), and headless Static CI `vet`/`render` using `worker_threads` for clean multi-version WASM isolation.\n- **`msd` (`0.1.0`):** MIT-licensed documentation CLI compiling Markdown + KaTeX + syntax-highlighted code + theme-aware inline SVGs into self-contained HTML and Playwright-rendered PDFs — powering versioned MSN docs on `studio.microships.org/msn/` and localized SDK specs synced into `microships.org/sdk/`."
+        },
+        {
+          "title": "AI-Native & Agentic Engineering Workflow",
+          "markdown": "- Designed a **context-engineered, multi-repository workspace** (`workspace` + `arch/` self-model + `AGENTS.md` + localized repository specs) so LLM coding agents can onboard deterministically, respect strict domain boundaries, and navigate from high-level architecture down to targeted repo implementations without context bloat.\n- Directed end-to-end delivery through **spec-driven, phase-gated execution**: architectural planning, strict domain separation, automated unit/integration/E2E verification (Go tests, Node test runner, Playwright browser verification), `stage` → `main` promotion, and SSH-signed semantic releases across 10+ independent repositories."
+        }
+      ],
+      "technicalSkills": [
+        {
+          "category": "Languages",
+          "description": "Go (stdlib-first CLI, compilers/DSLs, WASM, concurrency), TypeScript, JavaScript (ESM / Node.js 22+), SQL (SQLite / D1), HTML5 / CSS3 / SVG, TOML, Markdown / LaTeX (KaTeX)"
+        },
+        {
+          "category": "Architecture & Systems Design",
+          "description": "Hexagonal / Ports & Adapters ($m = (I, C, O)$), DSL & Compiler Design (lexing, parsing, semantic validation), Graph & Pathfinding Algorithms (weighted A* orthogonal PCB routing), Fractal / Hierarchical Spatial Layout, Microfrontends & Web Components, Multi-Repository Ecosystem Orchestration, Context Engineering for AI Agents"
+        },
+        {
+          "category": "Frontend & Visualization",
+          "description": "Astro 6 (Static & SSR), Web Workers, WebAssembly (Go/WASM runtime & multi-version isolation), Interactive Vector Graphics (50,000× SVG zoom/pan), Custom Elements, Playwright E2E Testing"
+        },
+        {
+          "category": "Backend, Cloud & Infrastructure",
+          "description": "Cloudflare Workers, Cloudflare D1 (SQLite), Cloudflare R2 (private object storage), Cloudflare Zero Trust, Firebase Authentication (RS256 JWKS), Web Crypto API (`crypto.subtle`), Polar.sh (MoR billing, webhooks, HMAC-SHA256)"
+        },
+        {
+          "category": "Developer Tooling & Delivery",
+          "description": "CLI & Package Manager Engineering (`~/.msp/`, symlinks, SHA-256 verification), Node `worker_threads`, Workit multi-repo management, Git (`stage`/`main` workflows, SSH-signed tags), Automated Technical Publishing (HTML + headless PDF)"
+        }
+      ]
+    },
+    {
+      "id": "cohesian",
+      "name": "Cohesian",
+      "tagline": "Knowledge Through Structure and Composition",
+      "role": "Founder, Independent Researcher, Author & Principal Engineer",
+      "links": [
+        {
+          "label": "cohesian.org",
+          "href": "https://cohesian.org"
+        },
+        {
+          "label": "Library",
+          "href": "https://cohesian.org/library/"
+        },
+        {
+          "label": "Lab",
+          "href": "https://cohesian.org/lab/"
+        },
+        {
+          "label": "GitHub Organization",
+          "href": "https://github.com/cohesian"
+        }
+      ],
+      "document": "organizations/cohesian.md",
+      "overview": {
+        "what": "An independent education and research organization dedicated to exploring knowledge through relations, composition, structure, and scale — combining an intellectual library of technical books and research papers with a collection of purpose-built software instruments for mathematical exploration, knowledge representation, technical authoring, and automated publishing.",
+        "why": "Complex subjects are often taught through isolated concepts and fragmented explanations, obscuring the underlying structures that connect them. Cohesian develops a first-principles approach to understanding and communicating knowledge through mathematical formalization, compositional reasoning, visual representations, and executable examples.",
+        "how": "Designed Cohesian as a cohesive organizational cell composed of four functional domains (**Essays**, **Tools**, **Funds**, **Front**), coordinated through a multi-repository operational workspace (`Workit`) and a formal architectural self-model (`arch/`). Established independent manuscript lifecycles, reusable engineering instruments, agent-assisted research workflows, and a centralized publication infrastructure that separates intellectual production from public presentation."
+      },
+      "highlights": [
+        {
+          "title": "Organizational Architecture & Operational Intelligence (`workspace`, `arch`, `workit`)",
+          "markdown": "- Formalized Cohesian as a functional organizational cell modeled through:\n\n  $\\mathcal{C}=(\\mathcal{E},\\mathcal{T},\\mathcal{F},\\mathcal{I};\\mathcal{R})$\n\n  where Essays ($\\mathcal{E}$) represents intellectual production, Tools ($\\mathcal{T}$) reusable capabilities, Funds ($\\mathcal{F}$) financial sustainability, Front ($\\mathcal{I}$) the external interface, and Relations ($\\mathcal{R}$) the interactions between functional domains.\n\n- Designed a distributed organizational knowledge architecture in which `workspace` acts as the operational brain, `arch` as the conceptual self-model, and independent repositories as localized units of knowledge, behavior, and implementation.\n- Engineered **Workit (`v0.2.0`)**, a Go-based multi-repository orchestration CLI built with Cobra and TOML, managing independent Git repositories through a declarative hierarchical `.workit.toml` manifest:\n  - Context-sensitive subtree selection based on the current working directory.\n  - Workspace index and filesystem reconciliation.\n  - Scoped Git status, fetch, pull, and push operations.\n  - Read-only planning, dry-run execution, destructive-operation confirmation, and recoverable quarantine.\n  - Independent repository lifecycles without monorepo coupling or mandatory repository-local orchestration metadata.\n- Applied context engineering through hierarchical `README.md`, `AGENTS.md`, architectural contracts, and localized implementation documentation, allowing AI coding agents to discover organizational context progressively without loading unrelated repositories."
+        },
+        {
+          "title": "Technical Books & Educational Systems (`essays/books`)",
+          "markdown": "Authored a collection of English-language technical books combining software architecture, mathematical notation, engineering diagrams, interactive visualizations, and executable examples.\n\n#### Bookly Up — Architecture of Booking Systems\n\n- **First Edition A — Technical Specification:** A formal architectural treatment of booking systems decomposed into Auth, Booking, and Payment modules, covering logical data schemas, state transitions, operation contracts, temporal allocation, credential verification, durable inter-module handoffs, payment collection, refund decisions, and settlement.\n- **First Edition B — Case Study:** An end-to-end executable reasoning case following a resource through registration, publication, competing booking offers, Smart Lock interval admission, checkout, payment capture, cancellation, and refund reconciliation.\n  - Developed **9 technical figures and 5 interactive simulation labs** covering temporal constraint inspection, concurrent booking races, counterfactual cancellation branches, refund ledger reconciliation, and end-to-end packet replay.\n  - Established a 12-point invariant audit connecting concrete system behavior to the formal specification in Edition A.\n- **Second Edition — Auth:** A dedicated exploration of authentication architecture in Go, including `in / flows / core / out` decomposition, normalized relational schemas, multidimensional IAM composition, typed adapters, configuration-driven factories, and compare-and-set concurrency exercises.\n\n#### Introduction to Golang\n\n- Developed an introductory Go textbook centered on language fundamentals, standard-library essentials, structured lectures, executable examples, interactive quizzes, exercises, and assessments.\n- Designed independent full and teaser edition graphs with reusable content identities, explicit reading-order relationships, portable HTML, and PDF distributions.\n- Implemented validation and compilation workflows preserving consistency between shared educational content and independently distributed editions."
+        },
+        {
+          "title": "Independent Research & Mathematical Formalization (`essays/papers`)",
+          "markdown": "Authored five research-oriented manuscripts exploring mathematical and computational structures underlying software systems, information representation, and composition.\n\n- **Structural Information Compression — A Generative Algebra for Information Spaces, Relations and Graph Structures:** Investigates Cartesian spaces, relational subsets, selection and projection, combinatorial spans, recursive decision trees, residual-state DAGs, frontier conservation, and structural folding/unfolding. Explores a declarative generative notation for representing and constraining information structures, with applications to puzzle generation, IAM, and cross-layer software architecture.\n- **Dimensional Invariance — Multidimensional Functional Spaces in Software Architecture:** Explores multidimensional functional organization, structural invariance, typed selection, binding identity, and implementation substitution, supported by a runnable Go IAM case study.\n- **The Shape of Composition:** Examines typed interfaces, graph topologies, combinatorial configuration spaces, and the distinction between abstraction and concrete composition in Go. Develops the principle that abstraction preserves combinatorial potential while composition realizes structure.\n- **Compositional Morphodynamics — From Structural Invariants to Emergent Complexity:** Investigates typed component relations, locality, control, structural adaptation, neural plasticity, reusable components, and the recurrence of algebraic laws across organizational scales. Structured as a 23-node knowledge graph with mathematical exposition, SVG figures, and runnable Go examples.\n- **The Exponential Ladder — Rational Exponents, Branching Depth, and Hidden Generators:** An interactive mathematical essay exploring rational exponents, branching structures, and underlying generative relationships through theme-aware, keyboard-accessible SVG laboratories.\n\nResearch manuscripts distinguish mathematical derivations, proposed models, illustrative analogies, and experimental applications from independently established or empirically validated results."
+        },
+        {
+          "title": "Knowledge Representation & Technical Publishing Instruments (`tool-k-graph`, `glyph`, `booker`)",
+          "markdown": "- Engineered **K-graph (`v2.0.0`)**, a Node.js library and CLI for representing structured knowledge as portable, explicitly connected graphs:\n  - Topic / Chapter / Lecture nodes identified by immutable UUIDs.\n  - Explicit Grouping, Linear, and Related (**G/L/R**) relationships.\n  - Directed acyclic grouping structures supporting shared nodes independently of filesystem hierarchy.\n  - Graph validation, identity indexing, portable archive import/export, and ordered document assembly.\n  - Separation between graph merging and representation conversion (`Markdown → HTML → PDF`).\n  - Independent full-document and graph-oriented representations, preserving authored Markdown and publication identities.\n- Developed **Glyph (`v0.2.1`)**, a general-purpose technical publishing CLI compiling indexed Markdown manuscripts into portable HTML and browser-rendered PDF:\n  - LaTeX mathematics through KaTeX, syntax-highlighted code, embedded fonts, HTML, SVG, and interactive educational figures.\n  - TOML-based source ordering, configurable themes, typography, page width, and reader appearance controls.\n  - Self-contained offline HTML distributions without a server or external rendering runtime.\n  - Optional Chromium-based PDF rendering through Playwright.\n- Developed **Booker (`v0.4.0`)**, an earlier graph-structured educational publishing instrument supporting Topic / Chapter / Lecture organization, mathematical content, diagrams, multiple-choice assessments, and HTML/PDF compilation.\n- Established source-first editorial workflows where manuscripts remain authoritative and generated HTML/PDF artifacts are independently reviewed, versioned distributions."
+        },
+        {
+          "title": "Reusable Engineering & Scientific Visualization Tools",
+          "markdown": "Designed and developed a broader collection of reusable software instruments supporting research, education, engineering, and operational workflows.\n\n- **Typy (`v0.2.0`):** Modular Go toolbox providing generic pointer helpers, layered error metadata and matching, optional values, explicit nullable states, and JSON/BSON serialization.\n- **Resumy (`v0.3.0`):** Local Python CLI generating professional CVs and cover letters from validated structured JSON, with typed document models, configurable TOML themes, vector graphics, independent layout engines, and automatic PDF pagination using ReportLab and Pillow.\n- **Loci (`v1.2.0`):** Python abstraction layer over Manim for creating educational mathematical animations involving geometry, functions, waves, and graph systems. Separated reusable rendering capabilities, project initialization, plugin management, and rendering orchestration into independent library and CLI repositories.\n- **Josly (`v0.2.1`):** Standard-library Python instrument for typed local JSON volumes, portable schemas, validated property queries, schema relationships, and filesystem-backed structured data management.\n- **Tether (`v0.3.0`):** Versioned resource-addressing and resolution protocol connecting logical knowledge graph targets to contributor-owned physical stores, using hierarchical resource keys, SHA-256 content digests, and explicit compatibility between protocol versions."
+        },
+        {
+          "title": "Combinatorial Generation & Automated Editorial Production (`gridy`, `gridy-svg`, `generator-bk`)",
+          "markdown": "- Engineered **Gridy**, a zero-external-dependency Go library and CLI for generating, solving, validating, and exporting combinatorial grid puzzles:\n  - Sudoku, regional Queens, and Tango.\n  - Seed-based reproducible generation.\n  - Four difficulty classifications.\n  - Independent solution verification and uniqueness validation.\n  - Versioned JSON contracts representing problem/solution pairs.\n- Developed **Grid SVG**, a framework-independent JavaScript rendering library and CLI translating structured grid contracts into standalone, themeable SVG representations for Node.js and browser environments.\n- Formalized an automated editorial production pipeline (`generator-bk`) using multidimensional indexing:\n\n  $B \\times T \\times P \\times L \\times I$\n\n  representing book editions, visual themes, puzzle types, difficulty levels, and individual instances.\n\n- Designed ordered projections separating problem and solution views while preserving a shared logical instance identity, reproducible generation seeds, pinned tool revisions, structured provenance, and printable HTML/PDF production.\n- Established Cohesian Funds as a supporting domain intended to turn reusable engineering capabilities into potential financially sustainable educational products."
+        },
+        {
+          "title": "Public Digital Library & Publication Infrastructure (`site`, `site-data`)",
+          "markdown": "- Architected and developed **cohesian.org** as a centralized digital library using Astro, Node.js, and Cloudflare, separating the presentation layer from an independently maintained, schema-validated publication catalog.\n- Designed two complementary public environments:\n  - **Library:** Categorized bookshelves containing approved technical book editions.\n  - **Lab:** Categorized research boards containing mathematical and computational papers.\n- Implemented a publication architecture based on permanent UUIDs, structured metadata, publication-specific licensing, front covers, book spines, paper edges, and explicit spatial placement within configurable display grids.\n- Established a shared **JSON Schema Draft 2020-12** contract validating publication identities, metadata, assets, and content references.\n- Engineered a snapshot-based deployment pipeline:\n  - Explicit `npm run fetch` retrieves the authoritative Site Data catalog over Git.\n  - Incoming catalogs are validated before replacing the local snapshot.\n  - Failed retrieval or validation preserves the previous publication state.\n  - Static builds consume committed data without private-repository credentials or manuscript recompilation.\n  - Build-time checks verify published assets and catalog consistency.\n- Implemented persistent light/dark appearance preferences, independent publication reader themes, legacy URL compatibility, and Cloudflare static asset delivery.\n- Maintained separation between software licenses, original intellectual works, individual publication licenses, branding, and third-party attribution."
+        },
+        {
+          "title": "AI-Native Research & Engineering Workflow",
+          "markdown": "- Designed an agent-assisted operational environment based on **centralized knowledge, localized behavior, and generalized execution**.\n- Established progressive context discovery from organizational identity and architectural relationships to repository-specific contracts, agent instructions, source material, and implementation details.\n- Applied AI coding agents across independent research, technical authoring, mathematical visualization, CLI development, testing, and publication workflows while retaining explicit architectural boundaries and human editorial approval.\n- Coordinated 16 registered working repositories, excluding the workspace root, within a broader organization of independent engineering and intellectual-production repositories.\n- Preserved independent Git histories, versioned contracts, stable publication identities, reproducible build inputs, and controlled publication lifecycles."
+        }
+      ],
+      "technicalSkills": [
+        {
+          "category": "Languages",
+          "description": "Go (generics, interfaces, CLI engineering, algorithms), Python 3.11+, JavaScript (ESM / Node.js), HTML5 / CSS3 / SVG, TOML, JSON, YAML, Markdown / LaTeX."
+        },
+        {
+          "category": "Mathematics & Research",
+          "description": "Discrete Mathematics, Graph Theory, Combinatorics, Cartesian Spaces, Relational Structures, Recursive Composition, Structural Invariants, State Machines, Constraint-Based Reasoning, Multidimensional Modeling."
+        },
+        {
+          "category": "Architecture & Systems Design",
+          "description": "Compositional Architecture, Hexagonal / Ports & Adapters, Typed Interfaces, Knowledge Graph Modeling, DAG-Based Content Organization, Declarative Contracts, Multi-Repository Orchestration, Content-Addressed Resources."
+        },
+        {
+          "category": "Knowledge Engineering & Publishing",
+          "description": "K-graph, Markdown Compilers, KaTeX, Highlight.js, Interactive SVG, Graph-Based Authoring, JSON Schema Draft 2020-12, Edition Management, Portable HTML, Automated PDF Rendering."
+        },
+        {
+          "category": "Scientific & Educational Visualization",
+          "description": "Manim, Python-Based Mathematical Animation, Vector Graphics, Interactive Educational Laboratories, Algorithm Visualization, Theme-Aware Rendering."
+        },
+        {
+          "category": "Frontend & Infrastructure",
+          "description": "Astro, Cloudflare Workers, Static Asset Delivery, Schema-Driven Content Architecture, AJV, Browser-Based Interaction, Persistent Theme Management."
+        },
+        {
+          "category": "Developer Tooling",
+          "description": "Go Cobra, Node.js Commander, Python CLI Development, ReportLab, Pillow, Playwright, Chromium, Git, SSH, npm, Python Packaging, TOML Configuration, SHA-256 Verification."
+        },
+        {
+          "category": "AI & Agentic Engineering",
+          "description": "Context Engineering, Distributed Agent Knowledge, Architecture Self-Models, Hierarchical Agent Instructions, Spec-Driven Development, Human-in-the-Loop Editorial Workflows."
+        },
+        {
+          "category": "Quality & Delivery",
+          "description": "Go Race Detection, Unit and Integration Testing, Node.js Test Runner, Browser Verification, Reproducible Generation, Versioned Publication Snapshots, Data Validation, License and Provenance Management."
+        }
+      ]
+    }
+  ]
+}
