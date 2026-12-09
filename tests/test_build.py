@@ -3,6 +3,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("resume_builder", ROOT / "scripts/resume.py")
@@ -17,6 +18,7 @@ class ResumeBuildTests(unittest.TestCase):
         root = Path(temporary.name)
         for name in ["assets", "schemas", "data/profile", "data/organizations"]:
             shutil.copytree(ROOT / name, root / name)
+        shutil.copyfile(ROOT / "cfg.toml", root / "cfg.toml")
         return root
 
     def test_native_input_matches_sources(self):
@@ -68,6 +70,33 @@ class ResumeBuildTests(unittest.TestCase):
         (path.parent / "instance.md").write_text("# Wrong document\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "document title mismatch"):
             builder.dependencies(root)
+
+    def test_render_verified_pdf_and_preserve_on_failure(self):
+        from reportlab.pdfgen.canvas import Canvas
+        root = self.fixture()
+        data = builder.dependencies(root)
+        builder.write_input(root, data)
+        checkout = root / "resumy-checkout"
+        package = checkout / "src/resumy"
+        package.mkdir(parents=True)
+        for name in ("__main__.py", "schema.py"):
+            (package / name).touch()
+
+        def render(command, **kwargs):
+            target = Path(command[command.index("--output") + 1])
+            pdf = Canvas(str(target))
+            pdf.drawString(40, 750, "Professional Experience")
+            pdf.drawString(40, 730, "Microships Cohesian Education")
+            pdf.save()
+
+        with patch.object(builder.subprocess, "run", side_effect=render):
+            self.assertEqual(builder.render_pdf(root, data, checkout), 1)
+        output = root / "output/resume.pdf"
+        previous = output.read_bytes()
+        with patch.object(builder.subprocess, "run", side_effect=OSError("render failed")):
+            with self.assertRaises(OSError):
+                builder.render_pdf(root, data, checkout)
+        self.assertEqual(output.read_bytes(), previous)
 
     def test_rejects_projects_and_duplicate_keys(self):
         root = self.fixture()

@@ -18,7 +18,7 @@ data/
 input/
   resume.json
 output/
-  resume.pdf        # phase 3 — pending
+  resume.pdf        # generated with the pdf command
 ```
 
 - Profile owns personal data, professional experience (`job`), education and technical practice; no Projects or organization affiliations.
@@ -45,9 +45,19 @@ Build validates all source instances and the native Resumy schema, then atomical
 | LeetCode Practice | Education |
 | Interests | |
 
-## Phase 3 — Output (pending)
+## Phase 3 — Output
 
-Render `output/resume.pdf` from `input/resume.json` using Resumy. The existing PDF and its provenance files under `output/pdf/` are historical compatibility artifacts until phase 3; do not mistake them for the new input.
+Render from the current committed native input using an authenticated local checkout of the private `cohesian/resumy` repository (not the unrelated PyPI package).
+
+```sh
+python3 -m pip install -r requirements.txt
+python3 scripts/resume.py check
+python3 scripts/resume.py pdf --resumy-path ../resumy
+```
+
+Adjust the checkout path to your local environment. If omitted, the path in `build.config.json` is used. Rendering preserves the existing Cohesian theme, A4 sidebar template and portrait. The command stages the PDF, checks that it is readable and contains the expected sections and organizations, verifies unchanged inputs, then atomically publishes `output/resume.pdf`. Review the rendered pages before committing the artifact.
+
+The old `output/pdf/` files remain frozen for compatibility; they are not the new output.
 
 ## Compatibility
 

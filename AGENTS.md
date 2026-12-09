@@ -11,7 +11,7 @@ their full structured descriptions and Markdown.
 Run python3 scripts/resume.py build, python3 scripts/resume.py check, and
 python3 -m unittest discover -s tests. Build writes input/resume.json only.
 Main column order: Professional Experience, Organizations, Education.
-PDF generation is phase 3; do not render without authorization.
+Render only when authorized: python3 scripts/resume.py pdf --resumy-path /path/to/resumy. Verify and visually review output/resume.pdf before committing. Do not install the unrelated PyPI resumy package.
 
 Legacy core sources, schemas, native input and old PDF artifacts are frozen
 compatibility files until their consumers are migrated. Do not use them as

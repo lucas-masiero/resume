@@ -47,3 +47,7 @@ projection derived from its full portfolio description; the original Markdown
 and full structured highlights remain unchanged. No Projects section is
 compiled. Legacy input and PDF artifacts are frozen pending consumer migration
 and phase 3. No PDF was generated in phase 2.
+
+## Phase 3 rendering
+
+The PDF command consumes the exact current native input and existing theme, using a local checkout of the private Resumy engine. The new PDF is not yet rendered in the remote environment. Legacy output is unchanged.

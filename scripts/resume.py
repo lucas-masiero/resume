@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""Validate source instances and compile native Resumy input (phase 2)."""
+"""Validate sources, compile native Resumy input, and render the CV."""
 import argparse
+import hashlib
+import os
+import subprocess
 import json
 from pathlib import Path
 import re
@@ -198,16 +201,76 @@ def write_input(root, data):
     return True
 
 
+
+def resumy_source(root, checkout=None):
+    if checkout is None:
+        config = read_json(root / "build.config.json")
+        if set(config) != {"schemaVersion", "resumyPath"} or config["schemaVersion"] != 1:
+            raise ValueError("Unsupported build.config.json contract")
+        checkout = root / config["resumyPath"]
+    source = (Path(checkout).expanduser().resolve() / "src")
+    if not all((source / "resumy" / name).is_file() for name in ("__main__.py", "schema.py")):
+        raise ValueError("Resumy checkout missing; pass --resumy-path /path/to/resumy")
+    return source
+
+
+def render_snapshot(root, data):
+    paths = [root / CV_PATH, root / "cfg.toml"]
+    portrait = data["person"].get("profile_pic")
+    if portrait:
+        paths.append(local_file(root, portrait.removeprefix("../")))
+    return tuple(hashlib.sha256(path.read_bytes()).hexdigest() for path in paths)
+
+
+def verify_pdf(path):
+    from pypdf import PdfReader
+    reader = PdfReader(path)
+    if not reader.pages or reader.is_encrypted:
+        raise ValueError("Expected a non-encrypted PDF with at least one page")
+    content = " ".join(" ".join((page.extract_text() or "").split()) for page in reader.pages)
+    folded = content.casefold()
+    for label in ("Microships", "Cohesian", "Professional Experience", "Education"):
+        if label.casefold() not in folded:
+            raise ValueError(f"Rendered PDF is missing expected text: {label}")
+    return len(reader.pages)
+
+
+def render_pdf(root, data, checkout=None):
+    check_input(root, data)
+    source = resumy_source(root, checkout)
+    before = render_snapshot(root, data)
+    output = root / "output"
+    output.mkdir(parents=True, exist_ok=True)
+    env = {**os.environ, "PYTHONPATH": str(source), "PYTHONDONTWRITEBYTECODE": "1"}
+    with TemporaryDirectory(prefix=".resume-", dir=output) as directory:
+        staged = Path(directory) / "resume.pdf"
+        subprocess.run([sys.executable, "-m", "resumy", "cv",
+                        "--config", str(root / "cfg.toml"),
+                        "--data", str(root / CV_PATH),
+                        "--output", str(staged), "--force"],
+                       cwd=source, env=env, check=True)
+        pages = verify_pdf(staged)
+        if dependencies(root) != data or render_snapshot(root, data) != before:
+            raise ValueError("Resume inputs changed during rendering; retry")
+        staged.replace(output / "resume.pdf")
+    return pages
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("check", help="validate sources, native CV and committed input")
     commands.add_parser("build", help="compile input/resume.json without rendering a PDF")
+    pdf = commands.add_parser("pdf", help="render output/resume.pdf from current native input")
+    pdf.add_argument("--resumy-path", type=Path, help="local checkout of cohesian/resumy")
     args = parser.parse_args()
     data = dependencies(ROOT)
     if args.command == "check":
         check_input(ROOT, data)
         print("Sources and input/resume.json are valid and current.")
+    elif args.command == "pdf":
+        pages = render_pdf(ROOT, data, args.resumy_path)
+        print(f"Generated output/resume.pdf ({pages} pages).")
     else:
         changed = write_input(ROOT, data)
         print("Generated input/resume.json." if changed else "input/resume.json is current.")
@@ -216,6 +279,6 @@ def main():
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, OSError, KeyError) as error:
+    except (ValueError, OSError, KeyError, subprocess.CalledProcessError) as error:
         print(f"Resume: {error}", file=sys.stderr)
         raise SystemExit(1)
