@@ -104,6 +104,26 @@
         "additionalProperties": false
       },
       "minItems": 1
+    },
+    "resume": {
+      "type": "object",
+      "properties": {
+        "summary": {
+          "$ref": "#/$defs/text"
+        },
+        "bullets": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/text"
+          }
+        }
+      },
+      "required": [
+        "summary",
+        "bullets"
+      ],
+      "additionalProperties": false
     }
   },
   "required": [
@@ -117,7 +137,8 @@
     "document",
     "overview",
     "highlights",
-    "technicalSkills"
+    "technicalSkills",
+    "resume"
   ],
   "additionalProperties": false,
   "$defs": {

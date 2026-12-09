@@ -38,3 +38,12 @@ portfolio descriptions committed before this migration. Their Markdown files
 are moved without modification. The former combined organizations JSON is
 split into separate instances with a shared schema. The historical Cohesian
 snapshot is retained solely for compatibility until phase 2.
+
+## Phase 2 input compilation
+
+The native Resumy input is now input/resume.json. The compiler reads only the
+new profile and organization instances. Each organization has an explicit CV
+projection derived from its full portfolio description; the original Markdown
+and full structured highlights remain unchanged. No Projects section is
+compiled. Legacy input and PDF artifacts are frozen pending consumer migration
+and phase 3. No PDF was generated in phase 2.

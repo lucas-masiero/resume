@@ -1,22 +1,19 @@
 # Personal resume workspace
 
-Read README.md and SOURCE.md. The authoritative phase-1 sources are
-`data/profile/instance.json` and the individual instances and Markdown files
-under `data/organizations/`. Validate against the colocated profile schema and
-shared organization schema. Preserve grounded employment and education facts,
-the exact organization Markdown, and distinctions between implemented and
-planned work. Profile excludes standalone projects and organization affiliations;
-organization roles and contributions belong to the individual organization.
+Read README.md and SOURCE.md. Authoritative sources are data/profile/instance.json
+and data/organizations/{microships,cohesian}/instance.json and instance.md.
+Validate against the colocated schemas. Preserve grounded personal facts,
+the complete organization Markdown, and distinctions between implemented and
+planned work. No standalone Projects or organization affiliations in Profile.
+Keep organization CV projections (resume.summary and resume.bullets) grounded in
+their full structured descriptions and Markdown.
 
-Phase 2 will migrate validation, compilation, tests and consumers, generating
-`input/resume.json` from the profile and both organizations. Phase 3 will render
-`output/resume.pdf` using the configured Resumy checkout. Do not perform a later
-phase without authorization.
+Run python3 scripts/resume.py build, python3 scripts/resume.py check, and
+python3 -m unittest discover -s tests. Build writes input/resume.json only.
+Main column order: Professional Experience, Organizations, Education.
+PDF generation is phase 3; do not render without authorization.
 
-Legacy core inputs, schemas, scripts and generated artifacts are temporarily
-retained for compatibility. Do not refresh or treat the old Cohesian snapshot
-as authoritative for the new model. Do not remove compatibility files until
-their consumers are migrated. Preserve unrelated files and history.
-
-Sign authorized commits with -S when available. Pushes, visibility,
-publication, and deployment require user authorization.
+Legacy core sources, schemas, native input and old PDF artifacts are frozen
+compatibility files until their consumers are migrated. Do not use them as
+authoritative inputs or refresh the obsolete Cohesian model. Preserve unrelated
+files and history. Sign authorized commits with -S when available.

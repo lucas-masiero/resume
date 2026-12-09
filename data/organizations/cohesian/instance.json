@@ -100,5 +100,15 @@
       "description": "Go Race Detection, Unit and Integration Testing, Node.js Test Runner, Browser Verification, Reproducible Generation, Versioned Publication Snapshots, Data Validation, License and Provenance Management."
     }
   ],
-  "document": "instance.md"
+  "document": "instance.md",
+  "resume": {
+    "summary": "Founded an independent education and research organization producing technical books, mathematical papers, and reusable instruments for knowledge engineering.",
+    "bullets": [
+      "Authored Bookly Up technical specifications and case studies for booking and authentication systems; developed Introduction to Golang educational material.",
+      "Authored five independent research manuscripts on information structures, dimensional invariance, composition, emergent complexity, and rational exponents.",
+      "Built Workit (Go multi-repo orchestration), K-graph (UUID-based knowledge graphs), and Glyph (portable Markdown/LaTeX/SVG to HTML and PDF).",
+      "Developed reusable engineering tools including Typy, Resumy, Loci, Gridy, and a reproducible puzzle-book generation workflow.",
+      "Built cohesian.org's Library and Lab with Astro and Cloudflare, schema-validated publication snapshots, and a distributed architecture/agent knowledge model."
+    ]
+  }
 }

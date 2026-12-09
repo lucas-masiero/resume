@@ -1,6 +1,6 @@
 # Lucas Masiero — Resume
 
-## Source layout (phase 1)
+## Architecture
 
 ```text
 data/
@@ -16,44 +16,41 @@ data/
       instance.json
       instance.md
 input/
-  resume.json       # phase 2 — not generated yet
+  resume.json
 output/
-  resume.pdf        # phase 3 — not generated yet
+  resume.pdf        # phase 3 — pending
 ```
 
-- Profile owns personal data, professional experience (`job`), education and technical practice. No standalone projects or organization affiliations belong in the profile.
-- Each organization owns its structured instance and complete Markdown description. Both instances share one schema; the document path is relative to the instance directory.
-- Preserve the Markdown text and keep the structured overview, highlights, links and technical skills synchronized with it.
-- The portrait path remains relative to the repository root.
+- Profile owns personal data, professional experience (`job`), education and technical practice; no Projects or organization affiliations.
+- Each organization owns its complete Markdown, structured highlights and technical skills, plus a concise `resume` projection (summary and bullets). The Markdown remains unchanged; edit the projection when preparing CV-specific wording.
+- The native input assembles Profile and both organizations (Microships first), using the Resumy CV v1 schema. Full organization descriptions remain in the sources for the portfolio.
+- The portrait path is relative to the repository root in Profile, and relative to `input/` in native Resumy JSON.
 
-## Migration phases
+## Phase 2 — Validate and compile
 
-1. **Sources:** establish the new schemas and instances.
-2. **Input:** migrate validation and compilation to the new sources and generate `input/resume.json` in the native Resumy format from the profile and both organizations. Retire legacy core sources and schemas after migrating their consumers.
-3. **Output:** render `output/resume.pdf` using Resumy.
-
-During phase 1 the existing `data/core/profile.json`, `data/core/organization.json`, `data/resume.json`, legacy schemas, scripts, tests and `output/pdf/` are retained solely for compatibility with the existing pipeline and portfolio. They are not the new source of truth. Do not regenerate the old output or refresh the obsolete organization model as part of phase 1.
-
-## Legacy workflow (until phase 2)
-
-
-Install dependencies in a Python 3.11+ environment. `build.config.json`
-points to Resumy in the sibling `ws-organization` checkout.
+Requires Python 3.11+ and jsonschema (`python3 -m pip install -r requirements.txt` installs all existing dependencies).
 
 ```sh
-python3 -m pip install -r requirements.txt
-python3 scripts/resume.py check
 python3 scripts/resume.py build
+python3 scripts/resume.py check
 python3 -m unittest discover -s tests
 ```
 
-`check` validates the core documents and the assembled CV against their
-schemas. `build` reuses current artifacts and regenerates them when the
-rendered inputs change. `pdf` forces a fresh render. The build uses the saved
-organization data, the portrait, and the theme in `cfg.toml`.
+Build validates all source instances and the native Resumy schema, then atomically writes `input/resume.json` if changed. Check verifies the committed input is current without writing. Neither command loads Resumy or renders a PDF.
 
-- `output/pdf/lucas-masiero-resume.pdf` is the themed CV.
-- `output/pdf/lucas-masiero-resume.json` is the exact native JSON used by the PDF.
-- `output/pdf/resume-source.json` records hashes of the core files, native JSON, theme, and portrait.
+| Sidebar | Main |
+| --- | --- |
+| Profile | Professional Experience |
+| Technical Skills | Organizations |
+| LeetCode Practice | Education |
+| Interests | |
 
-See [SOURCE.md](SOURCE.md) for source provenance and migration notes.
+## Phase 3 — Output (pending)
+
+Render `output/resume.pdf` from `input/resume.json` using Resumy. The existing PDF and its provenance files under `output/pdf/` are historical compatibility artifacts until phase 3; do not mistake them for the new input.
+
+## Compatibility
+
+The old `data/core/profile.json`, `data/core/organization.json`, `data/resume.json` and legacy schemas remain frozen for existing external portfolio consumers whose migration has not been verified. The new compiler does not read them. The obsolete organization refresh script is retired. Do not update these compatibility files from the new pipeline.
+
+See [SOURCE.md](SOURCE.md).
