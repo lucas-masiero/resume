@@ -1,30 +1,41 @@
 # Lucas Masiero — Resume
 
-| File | Role |
-| --- | --- |
-| [`data/core/profile.json`](data/core/profile.json) | Personal data, professional experience under `job`, education and technical practice, HomeSolution, the Cohesian role, and personal contributions. |
-| [`data/core/organization.json`](data/core/organization.json) | Cohesian's identity, purpose, tools, publications, Funds, and Git provenance. |
-| [`data/resume.json`](data/resume.json) | Generated native Resumy CV assembled from the two core files. |
+## Source layout (phase 1)
 
-Profile keeps technical skills, LeetCode practice, university studies, and
-independent reading under `education`. The `organization.id` in Profile links
-to the organization file. The CV entry presents Cohesian's publishing architecture, daily-use tools, editorial focus, and Funds pilot. The full personal contributions live in Profile for reuse by the portfolio.
-The portrait path in Profile is relative to the repository root.
+```text
+data/
+  profile/
+    schema.json
+    instance.json
+  organizations/
+    schema.json
+    cohesian/
+      instance.json
+      instance.md
+    microships/
+      instance.json
+      instance.md
+input/
+  resume.json       # phase 2 — not generated yet
+output/
+  resume.pdf        # phase 3 — not generated yet
+```
 
-## CV layout
+- Profile owns personal data, professional experience (`job`), education and technical practice. No standalone projects or organization affiliations belong in the profile.
+- Each organization owns its structured instance and complete Markdown description. Both instances share one schema; the document path is relative to the instance directory.
+- Preserve the Markdown text and keep the structured overview, highlights, links and technical skills synchronized with it.
+- The portrait path remains relative to the repository root.
 
-| Sidebar | Main column |
-| --- | --- |
-| Profile | Professional Experience |
-| Technical Skills | Projects |
-| LeetCode Practice | Organization |
-| Interests | Education |
+## Migration phases
 
-Resumy CV v1 lets each section specify its placement. `data/resume.json`
-can be passed directly to Resumy with `resumy cv --config cfg.toml --data
-data/resume.json`. The portfolio consumes both core files and the verified PDF.
+1. **Sources:** establish the new schemas and instances.
+2. **Input:** migrate validation and compilation to the new sources and generate `input/resume.json` in the native Resumy format from the profile and both organizations. Retire legacy core sources and schemas after migrating their consumers.
+3. **Output:** render `output/resume.pdf` using Resumy.
 
-## Validate and build
+During phase 1 the existing `data/core/profile.json`, `data/core/organization.json`, `data/resume.json`, legacy schemas, scripts, tests and `output/pdf/` are retained solely for compatibility with the existing pipeline and portfolio. They are not the new source of truth. Do not regenerate the old output or refresh the obsolete organization model as part of phase 1.
+
+## Legacy workflow (until phase 2)
+
 
 Install dependencies in a Python 3.11+ environment. `build.config.json`
 points to Resumy in the sibling `ws-organization` checkout.
@@ -45,21 +56,4 @@ organization data, the portrait, and the theme in `cfg.toml`.
 - `output/pdf/lucas-masiero-resume.json` is the exact native JSON used by the PDF.
 - `output/pdf/resume-source.json` records hashes of the core files, native JSON, theme, and portrait.
 
-## Refresh Cohesian
-
-The refresh command traverses the committed `ws-organization/.workit.toml`
-index and reads the Git revisions of Cohesian Core, Gateway, Architecture,
-and Funds Architecture. Each source records its repository, commit, and path.
-Arch supplies tool roles, the Essays focus, publication workflows, and Funds
-details. The Funds overview also retains the original Spanish wording from its
-source. Edit personal founder contributions in `data/core/profile.json`.
-
-```sh
-python3 scripts/resume.py fetch-organization
-python3 scripts/resume.py build
-```
-
-Use `--workspace` for a `ws-organization` checkout in a different location.
-`--check` verifies the saved organization data against the checked-out revisions.
-
-See [SOURCE.md](SOURCE.md) for the reconciliation with the portfolio.
+See [SOURCE.md](SOURCE.md) for source provenance and migration notes.

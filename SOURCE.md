@@ -25,3 +25,16 @@ review.
 Profile owns the personal Cohesian role and contributions. These draw from the
 previous portfolio account of the publishing architecture and the current
 Workit, Glyph, Typy, K-Graph, and Essays sources.
+
+## Phase 1 source migration
+
+The new profile instance preserves personal, employment and education data from
+`data/core/profile.json` while excluding standalone projects and the obsolete
+single-organization affiliation. The HomeSolution entry remains in Git history
+and the temporary compatibility profile, not the new profile.
+
+The organization instances derive from the complete Microships and Cohesian
+portfolio descriptions committed before this migration. Their Markdown files
+are moved without modification. The former combined organizations JSON is
+split into separate instances with a shared schema. The historical Cohesian
+snapshot is retained solely for compatibility until phase 2.

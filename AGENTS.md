@@ -1,19 +1,22 @@
 # Personal resume workspace
 
-Read README.md and SOURCE.md. Edit data/core/profile.json as the source of
-personal facts. Preserve grounded employment and education details and the
-scope of implemented and planned work. Profile owns the Cohesian ID reference, personal role, and contributions.
+Read README.md and SOURCE.md. The authoritative phase-1 sources are
+`data/profile/instance.json` and the individual instances and Markdown files
+under `data/organizations/`. Validate against the colocated profile schema and
+shared organization schema. Preserve grounded employment and education facts,
+the exact organization Markdown, and distinctions between implemented and
+planned work. Profile excludes standalone projects and organization affiliations;
+organization roles and contributions belong to the individual organization.
 
-Refresh data/core/organization.json with python3 scripts/resume.py
-fetch-organization. The fetch follows the committed ws-organization index
-and records the source revisions. The portfolio owns its presentation.
+Phase 2 will migrate validation, compilation, tests and consumers, generating
+`input/resume.json` from the profile and both organizations. Phase 3 will render
+`output/resume.pdf` using the configured Resumy checkout. Do not perform a later
+phase without authorization.
 
-Run python3 scripts/resume.py check, python3 scripts/resume.py build, and
-python3 -m unittest discover -s tests. Keep the generated data/resume.json
-and the PDF/JSON pair under output/pdf/ versioned with the input fingerprint.
-The build reuses current artifacts and the explicit pdf command regenerates
-them. Keep Professional Experience, Projects, Organization, and Education in
-the main column in that order.
+Legacy core inputs, schemas, scripts and generated artifacts are temporarily
+retained for compatibility. Do not refresh or treat the old Cohesian snapshot
+as authoritative for the new model. Do not remove compatibility files until
+their consumers are migrated. Preserve unrelated files and history.
 
-Use the configured Resumy checkout. Sign authorized commits with -S. Pushes,
-visibility, publication, and deployment require user authorization.
+Sign authorized commits with -S when available. Pushes, visibility,
+publication, and deployment require user authorization.

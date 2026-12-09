@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Resume Organization",
+  "type": "object",
+  "properties": {
+    "$schema": {
+      "const": "../schema.json"
+    },
+    "schemaVersion": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+    },
+    "name": {
+      "$ref": "#/$defs/text"
+    },
+    "tagline": {
+      "$ref": "#/$defs/text"
+    },
+    "role": {
+      "$ref": "#/$defs/text"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "$ref": "#/$defs/text"
+          },
+          "href": {
+            "$ref": "#/$defs/url"
+          }
+        },
+        "required": [
+          "label",
+          "href"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "document": {
+      "const": "instance.md"
+    },
+    "overview": {
+      "type": "object",
+      "properties": {
+        "what": {
+          "$ref": "#/$defs/text"
+        },
+        "why": {
+          "$ref": "#/$defs/text"
+        },
+        "how": {
+          "$ref": "#/$defs/text"
+        }
+      },
+      "required": [
+        "what",
+        "why",
+        "how"
+      ],
+      "additionalProperties": false
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "$ref": "#/$defs/text"
+          },
+          "markdown": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "title",
+          "markdown"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    },
+    "technicalSkills": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "$ref": "#/$defs/text"
+          },
+          "description": {
+            "$ref": "#/$defs/text"
+          }
+        },
+        "required": [
+          "category",
+          "description"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 1
+    }
+  },
+  "required": [
+    "$schema",
+    "schemaVersion",
+    "id",
+    "name",
+    "tagline",
+    "role",
+    "links",
+    "document",
+    "overview",
+    "highlights",
+    "technicalSkills"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "text": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "url": {
+      "type": "string",
+      "pattern": "^https?://[^\\s/]+[^\\s]*$"
+    }
+  }
+}
