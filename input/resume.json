@@ -9,7 +9,7 @@
     "links": [
       {
         "label": "Portfolio",
-        "url": "https://lucas-masiero-portfolio.lnm98.chatgpt.site"
+        "url": "https://lucas.cohesian.org"
       },
       {
         "label": "LinkedIn",
@@ -131,12 +131,13 @@
           "title": "Software Engineer - Mercado Libre",
           "period": "Mar 2025 - Feb 2026",
           "bullets": [
-            "Designed and implemented Go APIs for Fulfillment Inbounds: shipment data, historical records, state-machine workflows, warehouse receptions, and jobs for data cleanup and migration.",
-            "Supported shipment tracking from seller pickup or drop-off through warehouse reception across Argentina, Brazil, Chile, Colombia, Mexico, Peru, and Uruguay, including cross-border trade flows.",
+            "Designed and implemented Go APIs and state-machine workflows for Fulfillment Inbounds, supporting seller appointment scheduling, pickup or warehouse drop-off, shipment tracking, reception, labeling, and storage.",
+            "Supported fulfillment operations across Argentina, Brazil, Chile, Colombia, Mexico, Peru, and Uruguay, including cross-border trade (CBT).",
+            "Contributed to migrating a legacy application to Go and incrementally migrating millions of records between SQL databases while maintaining active OLTP operations.",
+            "Developed backward-compatible APIs and migration jobs to prevent duplicate inbounds and preserve data consistency across different schemas; used feature flags and controlled rollouts to progressively switch behavior.",
             "Applied Strategy, Composite, and Decorator patterns and middleware; maintained unit, integration, end-to-end, and smoke tests.",
-            "Worked with GitHub Actions/Jenkins release pipelines and Fury deployments, using platform-managed queues, jobs, workers, and service metrics.",
-            "Investigated service behavior through observability metrics and upstream/downstream microservice dependency maps; participated in on-call incident response.",
-            "Planned migrations and staged rollouts, evaluated technical trade-offs, and delivered changes through pull requests, code reviews, Jira, and collaborative technical planning."
+            "Worked with GitHub Actions, Jenkins, Fury deployments, platform-managed queues, jobs, workers, and service metrics.",
+            "Investigated production behavior through observability and upstream/downstream dependency maps; participated in on-call incident response, technical planning, code reviews, and Jira workflows."
           ],
           "subtitle": "Full-time | Fulfillment Inbounds | Hybrid",
           "location": "Latin America"

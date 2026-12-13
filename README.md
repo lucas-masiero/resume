@@ -26,6 +26,17 @@ output/
 - The native input assembles Profile and both organizations (Microships first), using the Resumy CV v1 schema. Full organization descriptions remain in the sources for the portfolio.
 - The portrait path is relative to the repository root in Profile, and relative to `input/` in native Resumy JSON.
 
+## Make shortcuts
+
+```sh
+make build  # compile native input only
+make check  # validate the compiled input
+make test   # run the existing tests
+make pdf    # build, check, test and render locally
+```
+
+The PDF is intentionally generated locally. After changing source data, regenerate `output/resume.pdf` before copying it to the portfolio.
+
 ## Phase 2 — Validate and compile
 
 Requires Python 3.11+ and jsonschema (`python3 -m pip install -r requirements.txt` installs all existing dependencies).
