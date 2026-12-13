@@ -51,3 +51,7 @@ and phase 3. No PDF was generated in phase 2.
 ## Phase 3 rendering
 
 The PDF command consumes the exact current native input and existing theme, using a local checkout of the private Resumy engine. The new PDF is not yet rendered in the remote environment. Legacy output is unchanged.
+
+## Fulfillment Inbounds experience update
+
+The profile now records the author's December 2026 account of live OLTP migration, legacy-compatible Go APIs, duplicate prevention, schema consistency and feature-flag-driven rollout. The portfolio URL is the author-confirmed https://lucas.cohesian.org. The native input reflects the updated source; PDF generation is deferred to the author. Frozen compatibility files remain unchanged.
