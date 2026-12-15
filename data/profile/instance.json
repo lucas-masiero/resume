@@ -3,9 +3,9 @@
   "schemaVersion": 3,
   "personalData": {
     "name": "Lucas Masiero",
-    "headline": "Backend Software Engineer | Go & Python | Systems Design & Developer Tools",
+    "headline": "Backend Software Engineer | Go & Python | System Design & Tooling",
     "location": "Greater Buenos Aires, Argentina",
-    "summary": "Go/Python software engineer with production experience in Mercado Libre Fulfillment Inbounds, freelance integrations, and corporate Go instruction. I design evolvable systems through composition, explicit contracts, and clear responsibility boundaries, using graph models to reason about dependencies, local interactions, and overall behavior.",
+    "summary": "I build backend systems in Go and Python. At Mercado Libre, I worked on inbound logistics across seven Latin American markets and helped migrate a live fulfillment system from Grails to Go. I also build developer tools and have taught Go to corporate engineering teams.",
     "email": "lucasmasiero38@gmail.com",
     "phone": "+54 9 11 4167-7861",
     "website": {
@@ -30,17 +30,16 @@
       {
         "role": "Software Engineer",
         "organization": "Mercado Libre",
-        "context": "Full-time | Fulfillment Inbounds | Hybrid",
+        "context": "Backend | Fulfillment Inbound | Full-time | Hybrid",
         "period": "Mar 2025 - Feb 2026",
         "location": "Latin America",
         "details": [
-          "Designed and implemented Go APIs and state-machine workflows for Fulfillment Inbounds, supporting seller appointment scheduling, pickup or warehouse drop-off, shipment tracking, reception, labeling, and storage.",
-          "Supported fulfillment operations across Argentina, Brazil, Chile, Colombia, Mexico, Peru, and Uruguay, including cross-border trade (CBT).",
-          "Contributed to migrating a legacy application to Go and incrementally migrating millions of records between SQL databases while maintaining active OLTP operations.",
-          "Developed backward-compatible APIs and migration jobs to prevent duplicate inbounds and preserve data consistency across different schemas; used feature flags and controlled rollouts to progressively switch behavior.",
-          "Applied Strategy, Composite, and Decorator patterns and middleware; maintained unit, integration, end-to-end, and smoke tests.",
-          "Worked with GitHub Actions, Jenkins, Fury deployments, platform-managed queues, jobs, workers, and service metrics.",
-          "Investigated production behavior through observability and upstream/downstream dependency maps; participated in on-call incident response, technical planning, code reviews, and Jira workflows."
+          "Designed and shipped a dynamic validation engine for product extensions. Teams could define new extension types with JSON schemas instead of adding a database table for each one. Implemented the validator using Composite, Builder and Factory patterns.",
+          "Built backward-compatible Go APIs during the migration from Grails. Used state machines to enforce scheduling and confirmation rules and track inbound shipments through pickup, transit and warehouse receipt.",
+          "Developed jobs to migrate millions of records between SQL databases while the system continued processing live transactions. Added checks to prevent duplicate shipments and preserve data consistency across different schemas.",
+          "Identified a bug that prevented the system from publishing events. The team used the transactional outbox pattern to keep shipment status changes and their associated events consistent during the migration.",
+          "Used feature flags to release changes by country across seven Latin American markets, including cross-border operations. Monitored affected endpoints during 10% canary releases and blue-green deployments.",
+          "Maintained unit, integration, end-to-end and smoke tests for backend services. Used service metrics and dependency maps to trace failures across services during on-call incident response."
         ]
       },
       {
@@ -63,15 +62,15 @@
         ]
       },
       {
-        "role": "Freelance Software Developer",
-        "organization": "NOUNOU client assignments",
-        "context": "Client web development and automation",
-        "period": "2020 - 2021",
+        "role": "Junior Software Engineer",
+        "organization": "Freelance",
+        "context": "Web development and Python automation",
+        "period": "Feb 2020 - Dec 2020",
         "details": [
-          "Built a simple provider-facing interface and a workflow for provider-specific invoicing and location lookup through Google Maps API.",
-          "Used Django, Docker/Docker Compose, Redis caching, and Heroku; explored later frontend iterations in React and alternative backend prototypes in FastAPI and Go.",
-          "Built a Python invoicing script using authenticated AFIP XML web services and PDF generation.",
-          "Built a telephone-call transcription CLI to launch jobs on a client-provided remote computer; integrated Google speech services and configured service access/credentials through the Google Cloud console."
+          "Wrote custom Python scripts for clients on Upwork.",
+          "Built a Python and Django application for NOUNOU that let service providers issue invoices and look up locations using the Google Maps API. Deployed it on Heroku.",
+          "Prototyped a small Go monolith for NOUNOU and deployed its React frontend on Vercel.",
+          "Automated PDF invoicing through AFIP's XML web services and built a command-line tool to transcribe phone calls using Google speech services."
         ]
       }
     ]
@@ -87,10 +86,9 @@
         "Node.js"
       ],
       "Frontend": [
-        "JavaScript",
-        "TypeScript",
-        "React",
-        "Vanilla JavaScript"
+        "Vanilla JavaScript",
+        "Astro",
+        "Next.js (authentication components)"
       ],
       "Databases": [
         "PostgreSQL",
@@ -109,14 +107,15 @@
       "Cloud": [
         "Fury",
         "Cloudflare Workers / Pages",
-        "Heroku"
+        "Heroku",
+        "Vercel"
       ],
       "Delivery & Operations": [
         "Git",
         "GitHub Actions",
         "Jenkins",
         "CI/CD",
-        "Staged rollouts",
+        "Canary and blue-green deployments",
         "Observability",
         "On-call response"
       ],
@@ -126,7 +125,8 @@
         "Monoliths",
         "Go concurrency (goroutines/channels)",
         "Queues / jobs / workers",
-        "State machines"
+        "State machines",
+        "Transactional outbox"
       ],
       "System Design": [
         "Graph topologies",
@@ -138,9 +138,25 @@
         "Replaceable infrastructure",
         "Coupling/evolution trade-offs"
       ],
+      "Language Engineering": [
+        "DSL design",
+        "Lexing and parsing",
+        "Semantic validation",
+        "WebAssembly",
+        "Conformance testing"
+      ],
+      "Platform Engineering": [
+        "CLI and SDK development",
+        "Dependency graphs",
+        "Versioned artifacts",
+        "SHA-256 verification",
+        "Cloudflare D1 and R2"
+      ],
       "Engineering Practices": [
         "Strategy",
         "Composite",
+        "Builder",
+        "Factory",
         "Decorator",
         "Middleware",
         "Testing",

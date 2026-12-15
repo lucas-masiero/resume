@@ -1,15 +1,23 @@
 # Microships — Software Engineered as Circuitry
 
-**Role:** Founder, Systems Architect & Principal Engineer (Cohesian)  
-**Links:** [microships.org](https://microships.org) · [studio.microships.org](https://studio.microships.org) · [store.microships.org](https://store.microships.org)
+**Role:** Founder & Software Architect
+
+**Links:** [microships.org](https://microships.org) · [studio.microships.org](https://studio.microships.org) · [assembly.microships.org](https://assembly.microships.org)
 
 ## Overview
 
-- **WHAT:** An end-to-end software engineering ecosystem for designing, assembling, documenting, and running standardized microservices modeled as electronic integrated circuits — spanning a formal protocol (**MSP**), a declarative schematic language & WASM rendering engine (**MSN**), an independent multi-tool CLI suite (**SDK**), and a production SaaS workbench (**Hosted Studio**).
+- **WHAT:** A platform for specifying, editing, simulating and assembling microservices as integrated circuits. Its two editors share a schematic language and exchange designs between code and visual views.
 - **WHY:** Modern microservice architectures often suffer from implicit boundaries, tangled infrastructure coupling, and documentation that drifts away from implementation. Microships makes ports, component contracts, dependencies, and composition explicit from architectural schematic down to runtime wiring.
-- **HOW:** Separated the ecosystem into four decoupled domains (**Core**, **SDK**, **Studio**, **Store**) coordinated by a multi-repo operational workspace (`Workit`) and a self-describing architecture model (`arch/`). Built every SDK instrument to run standalone under a shared local root (`~/.msp/`) with zero vendor lock-in, while reusing the exact same Go/WASM engine and TypeScript microfrontend inside the hosted commercial platform.
+- **HOW:** Core defines component contracts. Studio provides the schematic language, Render and Live engines, and hosted editors. Assembly binds dependencies at startup. Documentation publishes technical references. The SDK installs versioned tools, and Workit coordinates repositories.
 
 ---
+
+## Current platform and interoperability
+
+- Render and Live share MSN 2.1.0. Render provides the parser, semantic analysis and traffic model. Live uses Go and Ebitengine to edit schematics and play back traffic, including capacity limits, queue growth and saturation. The conformance suite exercises 10 shared, 9 historical and 6 reference inputs.
+- The MSA specification remains a draft. MUA supplies a Go runtime and CLI for assembly, including factory bindings, environment selection, scoped secret injection and validation before serving traffic. The draft suite covers seven acceptance cases.
+- MSDK manages versions of MUS (Studio), MUA (Assembly) and MUD (Documentation). Workit records repository dependencies and supports declarative synchronization and dry runs. The December 2026 workspace lists 21 repositories and 48 directed dependencies.
+- The hosted Studio combines the two TypeScript editors with Firebase authentication, D1 persistence, Polar billing and restricted R2 distribution. The earlier implementation notes below retain their original package names and version numbers.
 
 ## Key Engineering Highlights
 

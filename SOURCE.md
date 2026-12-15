@@ -55,3 +55,43 @@ The PDF command consumes the exact current native input and existing theme, usin
 ## Fulfillment Inbounds experience update
 
 The profile now records the author's December 2026 account of live OLTP migration, legacy-compatible Go APIs, duplicate prevention, schema consistency and feature-flag-driven rollout. The portfolio URL is the author-confirmed https://lucas.cohesian.org. The native input reflects the updated source; PDF generation is deferred to the author. Frozen compatibility files remain unchanged.
+
+## Current portfolio export
+
+`make cv` renders through the local lucas-masiero/resumy checkout by default.
+The installed v0.4.0 release produced the same three-page PDF. The native JSON,
+PDF and verification manifest under `output/` are ready for portfolio import.
+The historical compatibility files remain unchanged.
+
+## Freelance experience and frontend skills
+
+The author clarified the freelance period as February through December 2020.
+Upwork was a channel for Python scripting work. NOUNOU was a client of the
+freelance practice. The Go and React work is described as a prototype.
+The frontend selection reflects the author's current focus, with Next.js
+limited to authentication components. React remains in the historical entry.
+
+## Mercado Libre backend contributions
+
+The author's December 14, 2026 account in Experiencia_Mercado_Libre.docx
+clarifies that the inbound team's responsibility ended at warehouse receipt.
+The author designed and implemented the configurable validator and identified
+the event publication bug. The Grails migration, regional rollout and database
+migration were team efforts. The 10% figure describes the canary rollout.
+The account does not quantify savings or claim exactly-once event delivery.
+
+## Organizations and engineering metrics
+
+The December 2026 review uses the current roles and keeps earlier release notes
+in each organization's Markdown. Microships' Workit manifest lists 21 child
+repositories (including one video repository) and 48 dependencies. The MSN
+conformance check covered 10 shared, 9 historical and 6 reference examples.
+The MSA draft passed seven example checks in MUA. The Assembly site replaces
+the old Store link.
+
+Cohesian's 11 puzzle edition repositories contain 126 puzzle and solution
+records each under gridy-assets/json. The Go textbook draft documents five
+lessons and six exercises in each of 14 chapters. The 418 questions include
+18 in the first chapter's lectures, 20 in each remaining chapter's lectures
+and 10 per chapter test. The three Bookly Up publications include a case study
+with five interactive labs. These describe system designs and simulations.

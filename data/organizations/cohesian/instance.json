@@ -4,7 +4,7 @@
   "id": "cohesian",
   "name": "Cohesian",
   "tagline": "Knowledge Through Structure and Composition",
-  "role": "Founder, Independent Researcher, Author & Principal Engineer",
+  "role": "Founder, Software Engineer & Independent Researcher",
   "links": [
     {
       "label": "cohesian.org",
@@ -60,6 +60,10 @@
     {
       "title": "AI-Native Research & Engineering Workflow",
       "markdown": "- Designed an agent-assisted operational environment based on **centralized knowledge, localized behavior, and generalized execution**.\n- Established progressive context discovery from organizational identity and architectural relationships to repository-specific contracts, agent instructions, source material, and implementation details.\n- Applied AI coding agents across independent research, technical authoring, mathematical visualization, CLI development, testing, and publication workflows while retaining explicit architectural boundaries and human editorial approval.\n- Coordinated 16 registered working repositories, excluding the workspace root, within a broader organization of independent engineering and intellectual-production repositories.\n- Preserved independent Git histories, versioned contracts, stable publication identities, reproducible build inputs, and controlled publication lifecycles."
+    },
+    {
+      "title": "Engineering and publication results",
+      "markdown": "- The three Bookly Up publications cover booking, payment and authentication design. Five interactive labs model competing requests, cancellations, payment and refund reconciliation, and related consistency constraints. These are architecture studies and simulations.\n- Josly uses file locks, revision checks and atomic replacement of individual records. K-graph supports ordered traversal and persistent node identifiers. Tether resolves references across stores and checks SHA-256 digests. Glyph and Booker compile structured technical content for HTML and PDF.\n- The Go textbook draft contains 14 chapters with five lessons and six exercises each. It includes 18 lecture questions in chapter one, 20 in each subsequent chapter and ten assessment questions per chapter.\n- Gridy uses backtracking and independent uniqueness checks. The 11 edition repositories each contain 126 generated puzzle and solution records, totaling 1,386 pairs. Workit now belongs to Microships and Resumy is maintained under the author's personal namespace."
     }
   ],
   "technicalSkills": [
@@ -102,13 +106,14 @@
   ],
   "document": "instance.md",
   "resume": {
-    "summary": "Founded an independent education and research organization producing technical books, mathematical papers, and reusable instruments for knowledge engineering.",
+    "summary": "Founded an independent research and education organization focused on software architecture, mathematical modeling and developer tools.",
     "bullets": [
-      "Authored Bookly Up technical specifications and case studies for booking and authentication systems; developed Introduction to Golang educational material.",
-      "Authored five independent research manuscripts on information structures, dimensional invariance, composition, emergent complexity, and rational exponents.",
-      "Built Workit (Go multi-repo orchestration), K-graph (UUID-based knowledge graphs), and Glyph (portable Markdown/LaTeX/SVG to HTML and PDF).",
-      "Developed reusable engineering tools including Typy, Resumy, Loci, Gridy, and a reproducible puzzle-book generation workflow.",
-      "Built cohesian.org's Library and Lab with Astro and Cloudflare, schema-validated publication snapshots, and a distributed architecture/agent knowledge model."
+      "Designed **Bookly Up** case studies on booking, authentication and payment architecture. Explored concurrent reservations, idempotency and refund reconciliation in three technical publications and five interactive labs.",
+      "Developed **Josly**, a typed JSON store in Python with schema validation, property queries, file locking and atomic updates to individual records.",
+      "Built **K-graph** to validate and traverse knowledge graphs using persistent UUIDs. Designed **Tether** to resolve resources across independent stores and verify their integrity with SHA-256.",
+      "Built **Gridy**, a Go library and CLI that generates puzzles using backtracking and checks each for a unique solution. Automated production of 1,386 puzzle and solution pairs across 11 book editions.",
+      "Built **Glyph and Booker** to compile Markdown, LaTeX and interactive SVG into HTML and PDF. Deployed Cohesian's digital library using Astro and Cloudflare Workers with automated catalog validation.",
+      "Authored **five research manuscripts** and drafted a 14-chapter Go textbook with 70 lessons, 84 exercises and 418 assessment questions."
     ]
   }
 }

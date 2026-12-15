@@ -93,6 +93,10 @@ class ResumeBuildTests(unittest.TestCase):
             self.assertEqual(builder.render_pdf(root, data, checkout), 1)
         output = root / "output/resume.pdf"
         previous = output.read_bytes()
+        self.assertEqual(output.with_suffix(".json").read_bytes(), (root / builder.CV_PATH).read_bytes())
+        stamp = builder.read_json(root / "output/resume-source.json")
+        for name, digest in stamp.items():
+            self.assertEqual(builder.hashlib.sha256((root / name).read_bytes()).hexdigest(), digest)
         with patch.object(builder.subprocess, "run", side_effect=OSError("render failed")):
             with self.assertRaises(OSError):
                 builder.render_pdf(root, data, checkout)

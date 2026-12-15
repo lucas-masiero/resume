@@ -1,6 +1,7 @@
 # Cohesian — Knowledge Through Structure and Composition
 
-**Role:** Founder, Independent Researcher, Author & Principal Engineer  
+**Role:** Founder, Software Engineer & Independent Researcher
+
 **Links:** [cohesian.org](https://cohesian.org) · [Library](https://cohesian.org/library/) · [Lab](https://cohesian.org/lab/) · [GitHub Organization](https://github.com/cohesian)
 
 ## Overview
@@ -10,6 +11,13 @@
 - **HOW:** Designed Cohesian as a cohesive organizational cell composed of four functional domains (**Essays**, **Tools**, **Funds**, **Front**), coordinated through a multi-repository operational workspace (`Workit`) and a formal architectural self-model (`arch/`). Established independent manuscript lifecycles, reusable engineering instruments, agent-assisted research workflows, and a centralized publication infrastructure that separates intellectual production from public presentation.
 
 ---
+
+## Engineering and publication results
+
+- The three Bookly Up publications cover booking, payment and authentication design. Five interactive labs model competing requests, cancellations, payment and refund reconciliation, and related consistency constraints. These are architecture studies and simulations.
+- Josly uses file locks, revision checks and atomic replacement of individual records. K-graph supports ordered traversal and persistent node identifiers. Tether resolves references across stores and checks SHA-256 digests. Glyph and Booker compile structured technical content for HTML and PDF.
+- The Go textbook draft contains 14 chapters with five lessons and six exercises each. It includes 18 lecture questions in chapter one, 20 in each subsequent chapter and ten assessment questions per chapter.
+- Gridy uses backtracking and independent uniqueness checks. The 11 edition repositories each contain 126 generated puzzle and solution records, totaling 1,386 pairs. Workit now belongs to Microships and Resumy is maintained under the author's personal namespace.
 
 ## Key Research & Engineering Highlights
 

@@ -4,7 +4,7 @@
   "id": "microships",
   "name": "Microships",
   "tagline": "Software Engineered as Circuitry",
-  "role": "Founder, Systems Architect & Principal Engineer (Cohesian)",
+  "role": "Founder & Software Architect",
   "links": [
     {
       "label": "microships.org",
@@ -15,14 +15,14 @@
       "href": "https://studio.microships.org"
     },
     {
-      "label": "store.microships.org",
-      "href": "https://store.microships.org"
+      "label": "assembly.microships.org",
+      "href": "https://assembly.microships.org"
     }
   ],
   "overview": {
-    "what": "An end-to-end software engineering ecosystem for designing, assembling, documenting, and running standardized microservices modeled as electronic integrated circuits — spanning a formal protocol (**MSP**), a declarative schematic language & WASM rendering engine (**MSN**), an independent multi-tool CLI suite (**SDK**), and a production SaaS workbench (**Hosted Studio**).",
+    "what": "A platform for specifying, editing, simulating and assembling microservices as integrated circuits. Its two editors share a schematic language and exchange designs between code and visual views.",
     "why": "Modern microservice architectures often suffer from implicit boundaries, tangled infrastructure coupling, and documentation that drifts away from implementation. Microships makes ports, component contracts, dependencies, and composition explicit from architectural schematic down to runtime wiring.",
-    "how": "Separated the ecosystem into four decoupled domains (**Core**, **SDK**, **Studio**, **Store**) coordinated by a multi-repo operational workspace (`Workit`) and a self-describing architecture model (`arch/`). Built every SDK instrument to run standalone under a shared local root (`~/.msp/`) with zero vendor lock-in, while reusing the exact same Go/WASM engine and TypeScript microfrontend inside the hosted commercial platform."
+    "how": "Core defines component contracts. Studio provides the schematic language, Render and Live engines, and hosted editors. Assembly binds dependencies at startup. Documentation publishes technical references. The SDK installs versioned tools, and Workit coordinates repositories."
   },
   "highlights": [
     {
@@ -40,6 +40,10 @@
     {
       "title": "AI-Native & Agentic Engineering Workflow",
       "markdown": "- Designed a **context-engineered, multi-repository workspace** (`workspace` + `arch/` self-model + `AGENTS.md` + localized repository specs) so LLM coding agents can onboard deterministically, respect strict domain boundaries, and navigate from high-level architecture down to targeted repo implementations without context bloat.\n- Directed end-to-end delivery through **spec-driven, phase-gated execution**: architectural planning, strict domain separation, automated unit/integration/E2E verification (Go tests, Node test runner, Playwright browser verification), `stage` → `main` promotion, and SSH-signed semantic releases across 10+ independent repositories."
+    },
+    {
+      "title": "Current platform and interoperability",
+      "markdown": "- Render and Live share MSN 2.1.0. Render provides the parser, semantic analysis and traffic model. Live uses Go and Ebitengine to edit schematics and play back traffic, including capacity limits, queue growth and saturation. The conformance suite exercises 10 shared, 9 historical and 6 reference inputs.\n- The MSA specification remains a draft. MUA supplies a Go runtime and CLI for assembly, including factory bindings, environment selection, scoped secret injection and validation before serving traffic. The draft suite covers seven acceptance cases.\n- MSDK manages versions of MUS (Studio), MUA (Assembly) and MUD (Documentation). Workit records repository dependencies and supports declarative synchronization and dry runs. The December 2026 workspace lists 21 repositories and 48 directed dependencies.\n- The hosted Studio combines the two TypeScript editors with Firebase authentication, D1 persistence, Polar billing and restricted R2 distribution. The earlier implementation notes below retain their original package names and version numbers."
     }
   ],
   "technicalSkills": [
@@ -66,13 +70,15 @@
   ],
   "document": "instance.md",
   "resume": {
-    "summary": "Architected an end-to-end ecosystem for designing, assembling, documenting, and running standardized microservices modeled as electronic circuits.",
+    "summary": "Built a platform for modeling microservices as circuits, simulating traffic and connecting services at startup.",
     "bullets": [
-      "Authored MSP and MSN; built a pure-Go lexer, parser, semantic validator, and weighted A* orthogonal PCB router with SVG and multi-version WebAssembly output.",
-      "Built a reusable TypeScript/Web Component workbench with Web Workers, 50,000× vector zoom, engine switching, and SVG/PNG export.",
-      "Shipped an Astro SSR SaaS on Cloudflare with Firebase/JWKS authentication, Polar billing, authenticated R2 asset delivery, and isolated staging.",
-      "Developed the standalone SDK (msdk, msa, msu, msd): package management, assembly scaffolding, offline workbench, CI rendering, and technical publishing.",
-      "Coordinated spec-driven AI-assisted development, automated Go/Node/Playwright verification, and signed releases across 10+ repositories."
+      "**Protocol and language design.** Authored the Microship Protocol (MSP) and Microship Schematic Notation (MSN) to define component contracts and connections. Drafted the Microship Assembly (MSA) specification.",
+      "**Compiler.** Built a dependency-free Go compiler targeting native binaries and WebAssembly. Implemented lexical analysis, parsing, semantic validation, hierarchical layouts and weighted A* routing around obstacles.",
+      "**Simulation.** Developed Live, an interactive Go and Ebitengine editor that simulates traffic, queues and saturation under shared capacity limits. Verified interoperability with the Render engine in 25 conformance cases.",
+      "**Runtime.** Built a Go CLI that scaffolds hexagonal applications and a runtime that binds dependencies through factories, resolves TOML profiles, injects scoped secrets and validates configuration at startup.",
+      "**Editors.** Developed two TypeScript workbenches using Web Components and Web Workers. Developers can switch between code and visual editing, select engine versions and zoom in up to 50,000×.",
+      "**Cloud platform.** Shipped a subscription SaaS platform using Astro and Cloudflare Workers with Firebase authentication, JWT verification, idempotent Polar billing webhooks, D1 persistence and access controls for R2 assets.",
+      "**Developer tools.** Developed an SDK for installing and verifying versioned tools. Built Workit in Go to synchronize 20+ repositories and track 48 dependencies. Automated checks with Go, Node.js and Playwright."
     ]
   }
 }

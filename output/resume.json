@@ -1,0 +1,260 @@
+{
+  "schema_version": 1,
+  "person": {
+    "name": "Lucas Masiero",
+    "headline": "Backend Software Engineer | Go & Python | System Design & Tooling",
+    "email": "lucasmasiero38@gmail.com",
+    "phone": "+54 9 11 4167-7861",
+    "profile_pic": "../assets/profile.png",
+    "links": [
+      {
+        "label": "Portfolio",
+        "url": "https://lucas.cohesian.org"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/lucas-masiero-45723114b/"
+      },
+      {
+        "label": "GitHub",
+        "url": "https://github.com/lucas-masiero"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "title": "Profile",
+      "placement": "sidebar",
+      "paragraphs": [
+        "Greater Buenos Aires, Argentina",
+        "I build backend systems in Go and Python. At Mercado Libre, I worked on inbound logistics across seven Latin American markets and helped migrate a live fulfillment system from Grails to Go. I also build developer tools and have taught Go to corporate engineering teams.",
+        "English (C1)"
+      ]
+    },
+    {
+      "title": "Technical Skills",
+      "placement": "sidebar",
+      "entries": [
+        {
+          "title": "Backend",
+          "paragraphs": [
+            "Go (primary), Python, Rust, Django, FastAPI, Node.js"
+          ]
+        },
+        {
+          "title": "Frontend",
+          "paragraphs": [
+            "Vanilla JavaScript, Astro, Next.js (authentication components)"
+          ]
+        },
+        {
+          "title": "Databases",
+          "paragraphs": [
+            "PostgreSQL, Redis, MongoDB, MySQL, SQLite, Neo4j, Josly (lightweight JSON store)"
+          ]
+        },
+        {
+          "title": "Infrastructure",
+          "paragraphs": [
+            "Docker, Docker Compose, Kubernetes"
+          ]
+        },
+        {
+          "title": "Cloud",
+          "paragraphs": [
+            "Fury, Cloudflare Workers / Pages, Heroku, Vercel"
+          ]
+        },
+        {
+          "title": "Delivery & Operations",
+          "paragraphs": [
+            "Git, GitHub Actions, Jenkins, CI/CD, Canary and blue-green deployments, Observability, On-call response"
+          ]
+        },
+        {
+          "title": "Systems",
+          "paragraphs": [
+            "REST APIs, Microservices, Monoliths, Go concurrency (goroutines/channels), Queues / jobs / workers, State machines, Transactional outbox"
+          ]
+        },
+        {
+          "title": "System Design",
+          "paragraphs": [
+            "Graph topologies, Set/category theory, Composite trees, ER/UML, Explicit contracts, Responsibility/knowledge boundaries, Replaceable infrastructure, Coupling/evolution trade-offs"
+          ]
+        },
+        {
+          "title": "Language Engineering",
+          "paragraphs": [
+            "DSL design, Lexing and parsing, Semantic validation, WebAssembly, Conformance testing"
+          ]
+        },
+        {
+          "title": "Platform Engineering",
+          "paragraphs": [
+            "CLI and SDK development, Dependency graphs, Versioned artifacts, SHA-256 verification, Cloudflare D1 and R2"
+          ]
+        },
+        {
+          "title": "Engineering Practices",
+          "paragraphs": [
+            "Strategy, Composite, Builder, Factory, Decorator, Middleware, Testing, Error handling"
+          ]
+        },
+        {
+          "title": "AI-assisted Engineering",
+          "paragraphs": [
+            "Architecture guidance, Task decomposition, Agent skills, Bounded context, Database MCP connections and permissions, Human code review and validation"
+          ]
+        },
+        {
+          "title": "Tools & Publishing",
+          "paragraphs": [
+            "Python libraries / CLIs, Schema validation, Versioned packages, Layered configuration, Astro, Markdown, Jupyter, Quarto, Rendering pipelines"
+          ]
+        }
+      ]
+    },
+    {
+      "title": "LeetCode Practice",
+      "placement": "sidebar",
+      "entries": [
+        {
+          "title": "[LeetCode](https://github.com/lucas-masiero/leetcode)",
+          "subtitle": "Personal learning project",
+          "bullets": [
+            "Practiced algorithms and data structures in Python/Jupyter and Go, including recursion, dynamic programming, trees and heaps."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Interests",
+      "placement": "sidebar",
+      "paragraphs": [
+        "Chess, Tango logic puzzles, Rocket League, mathematics, physics, and quantum mechanics."
+      ]
+    },
+    {
+      "title": "Professional Experience",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "Software Engineer - Mercado Libre",
+          "period": "Mar 2025 - Feb 2026",
+          "bullets": [
+            "Designed and shipped a dynamic validation engine for product extensions. Teams could define new extension types with JSON schemas instead of adding a database table for each one. Implemented the validator using Composite, Builder and Factory patterns.",
+            "Built backward-compatible Go APIs during the migration from Grails. Used state machines to enforce scheduling and confirmation rules and track inbound shipments through pickup, transit and warehouse receipt.",
+            "Developed jobs to migrate millions of records between SQL databases while the system continued processing live transactions. Added checks to prevent duplicate shipments and preserve data consistency across different schemas.",
+            "Identified a bug that prevented the system from publishing events. The team used the transactional outbox pattern to keep shipment status changes and their associated events consistent during the migration.",
+            "Used feature flags to release changes by country across seven Latin American markets, including cross-border operations. Monitored affected endpoints during 10% canary releases and blue-green deployments.",
+            "Maintained unit, integration, end-to-end and smoke tests for backend services. Used service metrics and dependency maps to trace failures across services during on-call incident response."
+          ],
+          "subtitle": "Backend | Fulfillment Inbound | Full-time | Hybrid",
+          "location": "Latin America"
+        },
+        {
+          "title": "Bootcamp Instructor - Alkemy",
+          "period": "Oct 2024 - Mar 2025",
+          "bullets": [
+            "Taught classes of 30 students, covering Git, Go web applications, databases, and testing through interactive coding sessions."
+          ],
+          "subtitle": "Remote Go instruction"
+        },
+        {
+          "title": "Go Bootcamp Instructor - Digital House",
+          "period": "Jun 2022 - May 2024",
+          "bullets": [
+            "Taught Go and computer-science fundamentals in four-month cohorts of 60 students for corporate clients, including Mercado Libre.",
+            "Defined training content with client software experts, iterated course materials, and recorded technical videos covering Git, web applications, databases, and testing."
+          ],
+          "subtitle": "Remote corporate training"
+        },
+        {
+          "title": "Junior Software Engineer - Freelance",
+          "period": "Feb 2020 - Dec 2020",
+          "bullets": [
+            "Wrote custom Python scripts for clients on Upwork.",
+            "Built a Python and Django application for NOUNOU that let service providers issue invoices and look up locations using the Google Maps API. Deployed it on Heroku.",
+            "Prototyped a small Go monolith for NOUNOU and deployed its React frontend on Vercel.",
+            "Automated PDF invoicing through AFIP's XML web services and built a command-line tool to transcribe phone calls using Google speech services."
+          ],
+          "subtitle": "Web development and Python automation"
+        }
+      ]
+    },
+    {
+      "title": "Organizations",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "[Microships](https://microships.org) — Software Engineered as Circuitry",
+          "subtitle": "Founder & Software Architect",
+          "paragraphs": [
+            "Built a platform for modeling microservices as circuits, simulating traffic and connecting services at startup."
+          ],
+          "bullets": [
+            "**Protocol and language design.** Authored the Microship Protocol (MSP) and Microship Schematic Notation (MSN) to define component contracts and connections. Drafted the Microship Assembly (MSA) specification.",
+            "**Compiler.** Built a dependency-free Go compiler targeting native binaries and WebAssembly. Implemented lexical analysis, parsing, semantic validation, hierarchical layouts and weighted A* routing around obstacles.",
+            "**Simulation.** Developed Live, an interactive Go and Ebitengine editor that simulates traffic, queues and saturation under shared capacity limits. Verified interoperability with the Render engine in 25 conformance cases.",
+            "**Runtime.** Built a Go CLI that scaffolds hexagonal applications and a runtime that binds dependencies through factories, resolves TOML profiles, injects scoped secrets and validates configuration at startup.",
+            "**Editors.** Developed two TypeScript workbenches using Web Components and Web Workers. Developers can switch between code and visual editing, select engine versions and zoom in up to 50,000×.",
+            "**Cloud platform.** Shipped a subscription SaaS platform using Astro and Cloudflare Workers with Firebase authentication, JWT verification, idempotent Polar billing webhooks, D1 persistence and access controls for R2 assets.",
+            "**Developer tools.** Developed an SDK for installing and verifying versioned tools. Built Workit in Go to synchronize 20+ repositories and track 48 dependencies. Automated checks with Go, Node.js and Playwright."
+          ]
+        },
+        {
+          "title": "[Cohesian](https://cohesian.org) — Knowledge Through Structure and Composition",
+          "subtitle": "Founder, Software Engineer & Independent Researcher",
+          "paragraphs": [
+            "Founded an independent research and education organization focused on software architecture, mathematical modeling and developer tools."
+          ],
+          "bullets": [
+            "Designed **Bookly Up** case studies on booking, authentication and payment architecture. Explored concurrent reservations, idempotency and refund reconciliation in three technical publications and five interactive labs.",
+            "Developed **Josly**, a typed JSON store in Python with schema validation, property queries, file locking and atomic updates to individual records.",
+            "Built **K-graph** to validate and traverse knowledge graphs using persistent UUIDs. Designed **Tether** to resolve resources across independent stores and verify their integrity with SHA-256.",
+            "Built **Gridy**, a Go library and CLI that generates puzzles using backtracking and checks each for a unique solution. Automated production of 1,386 puzzle and solution pairs across 11 book editions.",
+            "Built **Glyph and Booker** to compile Markdown, LaTeX and interactive SVG into HTML and PDF. Deployed Cohesian's digital library using Astro and Cloudflare Workers with automated catalog validation.",
+            "Authored **five research manuscripts** and drafted a 14-chapter Go textbook with 70 lessons, 84 exercises and 418 assessment questions."
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Education",
+      "placement": "main",
+      "entries": [
+        {
+          "title": "UBA - Licenciatura en Sistemas",
+          "paragraphs": [
+            "Approximately 60% of the program completed; degree not completed."
+          ]
+        },
+        {
+          "title": "UBA - Business Administration & Accounting",
+          "period": "2016 - 2022",
+          "paragraphs": [
+            "Approximately 95% of studies completed; degree not completed."
+          ]
+        },
+        {
+          "title": "UTN - Information Systems Engineering",
+          "period": "Sep 2026 - Present",
+          "paragraphs": [
+            "Enrolled; pursuing the formal engineering degree."
+          ]
+        },
+        {
+          "title": "Independent Study",
+          "period": "2021 - Present",
+          "bullets": [
+            "_Introduction to Algorithms (CLRS)_ — Approximately 50% read. Covered algorithms, data structures, exercises, and LeetCode-style practice.",
+            "_Concurrency in Go_ by Katherine Cox-Buday — Read in full. Applied goroutines and channels in personal Go utilities.",
+            "_Enterprise Integration Patterns_ and _Designing Data-Intensive Applications, 2nd Edition_ — Substantial reading on messaging, reliability, scalability, and design trade-offs.",
+            "Studied Big O/Omega/Theta, graph, set, and category theory, discrete math, linear algebra, calculus, probability."
+          ]
+        }
+      ]
+    }
+  ]
+}

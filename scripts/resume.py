@@ -215,11 +215,13 @@ def resumy_source(root, checkout=None):
 
 
 def render_snapshot(root, data):
-    paths = [root / CV_PATH, root / "cfg.toml"]
+    paths = [root / CV_PATH, root / "cfg.toml", root / PROFILE_PATH]
+    paths.extend(root / ORGANIZATIONS_PATH / identity / "instance.json" for identity in ORGANIZATION_IDS)
     portrait = data["person"].get("profile_pic")
     if portrait:
         paths.append(local_file(root, portrait.removeprefix("../")))
-    return tuple(hashlib.sha256(path.read_bytes()).hexdigest() for path in paths)
+    return {path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in paths}
 
 
 def verify_pdf(path):
@@ -235,24 +237,37 @@ def verify_pdf(path):
     return len(reader.pages)
 
 
-def render_pdf(root, data, checkout=None):
+def render_pdf(root, data, checkout=None, executable=None):
     check_input(root, data)
-    source = resumy_source(root, checkout)
+    env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+    if executable:
+        command, cwd = [executable], root
+    else:
+        cwd = resumy_source(root, checkout)
+        env["PYTHONPATH"] = str(cwd)
+        command = [sys.executable, "-m", "resumy"]
     before = render_snapshot(root, data)
+    # Stable ReportLab metadata across local rebuilds of unchanged sources.
+    latest = max((root / name).stat().st_mtime for name in before)
+    env.setdefault("SOURCE_DATE_EPOCH", str(int(latest)))
     output = root / "output"
     output.mkdir(parents=True, exist_ok=True)
-    env = {**os.environ, "PYTHONPATH": str(source), "PYTHONDONTWRITEBYTECODE": "1"}
     with TemporaryDirectory(prefix=".resume-", dir=output) as directory:
         staged = Path(directory) / "resume.pdf"
-        subprocess.run([sys.executable, "-m", "resumy", "cv",
+        subprocess.run([*command, "cv",
                         "--config", str(root / "cfg.toml"),
                         "--data", str(root / CV_PATH),
                         "--output", str(staged), "--force"],
-                       cwd=source, env=env, check=True)
+                       cwd=cwd, env=env, check=True)
         pages = verify_pdf(staged)
         if dependencies(root) != data or render_snapshot(root, data) != before:
             raise ValueError("Resume inputs changed during rendering; retry")
-        staged.replace(output / "resume.pdf")
+        # The manifest is the commit marker. Consumers reject a partial or mixed set.
+        before["output/resume.pdf"] = hashlib.sha256(staged.read_bytes()).hexdigest()
+        staged.with_suffix(".json").write_bytes(json_bytes(data))
+        (staged.parent / "resume-source.json").write_bytes(json_bytes(before))
+        for filename in ("resume.json", "resume.pdf", "resume-source.json"):
+            (staged.parent / filename).replace(output / filename)
     return pages
 
 
@@ -262,14 +277,16 @@ def main():
     commands.add_parser("check", help="validate sources, native CV and committed input")
     commands.add_parser("build", help="compile input/resume.json without rendering a PDF")
     pdf = commands.add_parser("pdf", help="render output/resume.pdf from current native input")
-    pdf.add_argument("--resumy-path", type=Path, help="local checkout of cohesian/resumy")
+    engine = pdf.add_mutually_exclusive_group()
+    engine.add_argument("--resumy-path", type=Path, help="local checkout of lucas-masiero/resumy")
+    engine.add_argument("--resumy", help="use an installed Resumy executable")
     args = parser.parse_args()
     data = dependencies(ROOT)
     if args.command == "check":
         check_input(ROOT, data)
         print("Sources and input/resume.json are valid and current.")
     elif args.command == "pdf":
-        pages = render_pdf(ROOT, data, args.resumy_path)
+        pages = render_pdf(ROOT, data, args.resumy_path, args.resumy)
         print(f"Generated output/resume.pdf ({pages} pages).")
     else:
         changed = write_input(ROOT, data)

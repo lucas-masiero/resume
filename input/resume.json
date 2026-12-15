@@ -2,7 +2,7 @@
   "schema_version": 1,
   "person": {
     "name": "Lucas Masiero",
-    "headline": "Backend Software Engineer | Go & Python | Systems Design & Developer Tools",
+    "headline": "Backend Software Engineer | Go & Python | System Design & Tooling",
     "email": "lucasmasiero38@gmail.com",
     "phone": "+54 9 11 4167-7861",
     "profile_pic": "../assets/profile.png",
@@ -27,7 +27,7 @@
       "placement": "sidebar",
       "paragraphs": [
         "Greater Buenos Aires, Argentina",
-        "Go/Python software engineer with production experience in Mercado Libre Fulfillment Inbounds, freelance integrations, and corporate Go instruction. I design evolvable systems through composition, explicit contracts, and clear responsibility boundaries, using graph models to reason about dependencies, local interactions, and overall behavior.",
+        "I build backend systems in Go and Python. At Mercado Libre, I worked on inbound logistics across seven Latin American markets and helped migrate a live fulfillment system from Grails to Go. I also build developer tools and have taught Go to corporate engineering teams.",
         "English (C1)"
       ]
     },
@@ -44,7 +44,7 @@
         {
           "title": "Frontend",
           "paragraphs": [
-            "JavaScript, TypeScript, React, Vanilla JavaScript"
+            "Vanilla JavaScript, Astro, Next.js (authentication components)"
           ]
         },
         {
@@ -62,19 +62,19 @@
         {
           "title": "Cloud",
           "paragraphs": [
-            "Fury, Cloudflare Workers / Pages, Heroku"
+            "Fury, Cloudflare Workers / Pages, Heroku, Vercel"
           ]
         },
         {
           "title": "Delivery & Operations",
           "paragraphs": [
-            "Git, GitHub Actions, Jenkins, CI/CD, Staged rollouts, Observability, On-call response"
+            "Git, GitHub Actions, Jenkins, CI/CD, Canary and blue-green deployments, Observability, On-call response"
           ]
         },
         {
           "title": "Systems",
           "paragraphs": [
-            "REST APIs, Microservices, Monoliths, Go concurrency (goroutines/channels), Queues / jobs / workers, State machines"
+            "REST APIs, Microservices, Monoliths, Go concurrency (goroutines/channels), Queues / jobs / workers, State machines, Transactional outbox"
           ]
         },
         {
@@ -84,9 +84,21 @@
           ]
         },
         {
+          "title": "Language Engineering",
+          "paragraphs": [
+            "DSL design, Lexing and parsing, Semantic validation, WebAssembly, Conformance testing"
+          ]
+        },
+        {
+          "title": "Platform Engineering",
+          "paragraphs": [
+            "CLI and SDK development, Dependency graphs, Versioned artifacts, SHA-256 verification, Cloudflare D1 and R2"
+          ]
+        },
+        {
           "title": "Engineering Practices",
           "paragraphs": [
-            "Strategy, Composite, Decorator, Middleware, Testing, Error handling"
+            "Strategy, Composite, Builder, Factory, Decorator, Middleware, Testing, Error handling"
           ]
         },
         {
@@ -131,15 +143,14 @@
           "title": "Software Engineer - Mercado Libre",
           "period": "Mar 2025 - Feb 2026",
           "bullets": [
-            "Designed and implemented Go APIs and state-machine workflows for Fulfillment Inbounds, supporting seller appointment scheduling, pickup or warehouse drop-off, shipment tracking, reception, labeling, and storage.",
-            "Supported fulfillment operations across Argentina, Brazil, Chile, Colombia, Mexico, Peru, and Uruguay, including cross-border trade (CBT).",
-            "Contributed to migrating a legacy application to Go and incrementally migrating millions of records between SQL databases while maintaining active OLTP operations.",
-            "Developed backward-compatible APIs and migration jobs to prevent duplicate inbounds and preserve data consistency across different schemas; used feature flags and controlled rollouts to progressively switch behavior.",
-            "Applied Strategy, Composite, and Decorator patterns and middleware; maintained unit, integration, end-to-end, and smoke tests.",
-            "Worked with GitHub Actions, Jenkins, Fury deployments, platform-managed queues, jobs, workers, and service metrics.",
-            "Investigated production behavior through observability and upstream/downstream dependency maps; participated in on-call incident response, technical planning, code reviews, and Jira workflows."
+            "Designed and shipped a dynamic validation engine for product extensions. Teams could define new extension types with JSON schemas instead of adding a database table for each one. Implemented the validator using Composite, Builder and Factory patterns.",
+            "Built backward-compatible Go APIs during the migration from Grails. Used state machines to enforce scheduling and confirmation rules and track inbound shipments through pickup, transit and warehouse receipt.",
+            "Developed jobs to migrate millions of records between SQL databases while the system continued processing live transactions. Added checks to prevent duplicate shipments and preserve data consistency across different schemas.",
+            "Identified a bug that prevented the system from publishing events. The team used the transactional outbox pattern to keep shipment status changes and their associated events consistent during the migration.",
+            "Used feature flags to release changes by country across seven Latin American markets, including cross-border operations. Monitored affected endpoints during 10% canary releases and blue-green deployments.",
+            "Maintained unit, integration, end-to-end and smoke tests for backend services. Used service metrics and dependency maps to trace failures across services during on-call incident response."
           ],
-          "subtitle": "Full-time | Fulfillment Inbounds | Hybrid",
+          "subtitle": "Backend | Fulfillment Inbound | Full-time | Hybrid",
           "location": "Latin America"
         },
         {
@@ -160,15 +171,15 @@
           "subtitle": "Remote corporate training"
         },
         {
-          "title": "Freelance Software Developer - NOUNOU client assignments",
-          "period": "2020 - 2021",
+          "title": "Junior Software Engineer - Freelance",
+          "period": "Feb 2020 - Dec 2020",
           "bullets": [
-            "Built a simple provider-facing interface and a workflow for provider-specific invoicing and location lookup through Google Maps API.",
-            "Used Django, Docker/Docker Compose, Redis caching, and Heroku; explored later frontend iterations in React and alternative backend prototypes in FastAPI and Go.",
-            "Built a Python invoicing script using authenticated AFIP XML web services and PDF generation.",
-            "Built a telephone-call transcription CLI to launch jobs on a client-provided remote computer; integrated Google speech services and configured service access/credentials through the Google Cloud console."
+            "Wrote custom Python scripts for clients on Upwork.",
+            "Built a Python and Django application for NOUNOU that let service providers issue invoices and look up locations using the Google Maps API. Deployed it on Heroku.",
+            "Prototyped a small Go monolith for NOUNOU and deployed its React frontend on Vercel.",
+            "Automated PDF invoicing through AFIP's XML web services and built a command-line tool to transcribe phone calls using Google speech services."
           ],
-          "subtitle": "Client web development and automation"
+          "subtitle": "Web development and Python automation"
         }
       ]
     },
@@ -178,30 +189,33 @@
       "entries": [
         {
           "title": "[Microships](https://microships.org) — Software Engineered as Circuitry",
-          "subtitle": "Founder, Systems Architect & Principal Engineer (Cohesian)",
+          "subtitle": "Founder & Software Architect",
           "paragraphs": [
-            "Architected an end-to-end ecosystem for designing, assembling, documenting, and running standardized microservices modeled as electronic circuits."
+            "Built a platform for modeling microservices as circuits, simulating traffic and connecting services at startup."
           ],
           "bullets": [
-            "Authored MSP and MSN; built a pure-Go lexer, parser, semantic validator, and weighted A* orthogonal PCB router with SVG and multi-version WebAssembly output.",
-            "Built a reusable TypeScript/Web Component workbench with Web Workers, 50,000× vector zoom, engine switching, and SVG/PNG export.",
-            "Shipped an Astro SSR SaaS on Cloudflare with Firebase/JWKS authentication, Polar billing, authenticated R2 asset delivery, and isolated staging.",
-            "Developed the standalone SDK (msdk, msa, msu, msd): package management, assembly scaffolding, offline workbench, CI rendering, and technical publishing.",
-            "Coordinated spec-driven AI-assisted development, automated Go/Node/Playwright verification, and signed releases across 10+ repositories."
+            "**Protocol and language design.** Authored the Microship Protocol (MSP) and Microship Schematic Notation (MSN) to define component contracts and connections. Drafted the Microship Assembly (MSA) specification.",
+            "**Compiler.** Built a dependency-free Go compiler targeting native binaries and WebAssembly. Implemented lexical analysis, parsing, semantic validation, hierarchical layouts and weighted A* routing around obstacles.",
+            "**Simulation.** Developed Live, an interactive Go and Ebitengine editor that simulates traffic, queues and saturation under shared capacity limits. Verified interoperability with the Render engine in 25 conformance cases.",
+            "**Runtime.** Built a Go CLI that scaffolds hexagonal applications and a runtime that binds dependencies through factories, resolves TOML profiles, injects scoped secrets and validates configuration at startup.",
+            "**Editors.** Developed two TypeScript workbenches using Web Components and Web Workers. Developers can switch between code and visual editing, select engine versions and zoom in up to 50,000×.",
+            "**Cloud platform.** Shipped a subscription SaaS platform using Astro and Cloudflare Workers with Firebase authentication, JWT verification, idempotent Polar billing webhooks, D1 persistence and access controls for R2 assets.",
+            "**Developer tools.** Developed an SDK for installing and verifying versioned tools. Built Workit in Go to synchronize 20+ repositories and track 48 dependencies. Automated checks with Go, Node.js and Playwright."
           ]
         },
         {
           "title": "[Cohesian](https://cohesian.org) — Knowledge Through Structure and Composition",
-          "subtitle": "Founder, Independent Researcher, Author & Principal Engineer",
+          "subtitle": "Founder, Software Engineer & Independent Researcher",
           "paragraphs": [
-            "Founded an independent education and research organization producing technical books, mathematical papers, and reusable instruments for knowledge engineering."
+            "Founded an independent research and education organization focused on software architecture, mathematical modeling and developer tools."
           ],
           "bullets": [
-            "Authored Bookly Up technical specifications and case studies for booking and authentication systems; developed Introduction to Golang educational material.",
-            "Authored five independent research manuscripts on information structures, dimensional invariance, composition, emergent complexity, and rational exponents.",
-            "Built Workit (Go multi-repo orchestration), K-graph (UUID-based knowledge graphs), and Glyph (portable Markdown/LaTeX/SVG to HTML and PDF).",
-            "Developed reusable engineering tools including Typy, Resumy, Loci, Gridy, and a reproducible puzzle-book generation workflow.",
-            "Built cohesian.org's Library and Lab with Astro and Cloudflare, schema-validated publication snapshots, and a distributed architecture/agent knowledge model."
+            "Designed **Bookly Up** case studies on booking, authentication and payment architecture. Explored concurrent reservations, idempotency and refund reconciliation in three technical publications and five interactive labs.",
+            "Developed **Josly**, a typed JSON store in Python with schema validation, property queries, file locking and atomic updates to individual records.",
+            "Built **K-graph** to validate and traverse knowledge graphs using persistent UUIDs. Designed **Tether** to resolve resources across independent stores and verify their integrity with SHA-256.",
+            "Built **Gridy**, a Go library and CLI that generates puzzles using backtracking and checks each for a unique solution. Automated production of 1,386 puzzle and solution pairs across 11 book editions.",
+            "Built **Glyph and Booker** to compile Markdown, LaTeX and interactive SVG into HTML and PDF. Deployed Cohesian's digital library using Astro and Cloudflare Workers with automated catalog validation.",
+            "Authored **five research manuscripts** and drafted a 14-chapter Go textbook with 70 lessons, 84 exercises and 418 assessment questions."
           ]
         }
       ]

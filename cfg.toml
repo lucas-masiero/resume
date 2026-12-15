@@ -4,9 +4,9 @@ schema_version = 1
 output_dir = "output"
 
 [theme]
-select = "cohesian"
-template = "sidebar"
+select = "slate"
+template = "editorial"
 page_size = "A4"
 
 [theme.typography]
-font_size = 9.0
+font_size = 9.8
