@@ -5,6 +5,7 @@ import hashlib
 import os
 import subprocess
 import json
+from datetime import date
 from pathlib import Path
 import re
 import sys
@@ -105,12 +106,16 @@ def read_organizations(root):
 
 
 def organization_entry(organization):
-    return {
+    entry = {
         "title": f"[{organization['name']}]({organization['links'][0]['href']}) — {organization['tagline']}",
         "subtitle": organization["role"],
         "paragraphs": [organization["resume"]["summary"]],
         "bullets": organization["resume"]["bullets"],
     }
+    if "startDate" in organization:
+        start = date.fromisoformat(organization["startDate"])
+        entry["period"] = f"{start:%b %Y} - Present"
+    return entry
 
 
 def compile_cv(profile, organizations):
@@ -155,7 +160,11 @@ def compile_cv(profile, organizations):
         study_notes.append(f"Studied {', '.join(study['topics'])}.")
     education.append({"title": "Independent Study", "period": study["period"], "bullets": study_notes})
 
-    languages = ", ".join(f"{item['name']} ({item['proficiency']})" for item in personal["languages"])
+    languages = ", ".join(
+        f"Native {item['name']}" if item["proficiency"].lower() == "native"
+        else f"{item['name']} ({item['proficiency']})"
+        for item in personal["languages"]
+    )
     sections = [
         {"title": "Profile", "placement": "sidebar", "paragraphs": [personal["location"], personal["summary"], languages]},
         {"title": "Technical Skills", "placement": "sidebar", "entries": [

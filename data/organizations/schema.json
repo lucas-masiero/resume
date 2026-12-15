@@ -22,6 +22,10 @@
     "role": {
       "$ref": "#/$defs/text"
     },
+    "startDate": {
+      "type": "string",
+      "format": "date"
+    },
     "links": {
       "type": "array",
       "items": {

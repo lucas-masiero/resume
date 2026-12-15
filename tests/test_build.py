@@ -38,6 +38,19 @@ class ResumeBuildTests(unittest.TestCase):
         experience = next(s for s in data["sections"] if s["title"] == "Professional Experience")
         self.assertEqual(len(experience["entries"]), len(profile["job"]["professionalExperience"]))
 
+    def test_optional_organization_start_date(self):
+        root = self.fixture()
+        path = root / "data/organizations/microships/instance.json"
+        org = builder.read_json(path)
+        org.pop("startDate", None)
+        self.assertNotIn("period", builder.organization_entry(org))
+        org["startDate"] = "2026-12-01"
+        self.assertEqual(builder.organization_entry(org)["period"], "Dec 2026 - Present")
+        org["startDate"] = "2026-02-30"
+        path.write_bytes(builder.json_bytes(org))
+        with self.assertRaisesRegex(ValueError, "startDate"):
+            builder.dependencies(root)
+
     def test_build_is_idempotent_and_does_not_render(self):
         root = self.fixture()
         data = builder.dependencies(root)

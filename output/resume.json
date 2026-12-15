@@ -28,7 +28,7 @@
       "paragraphs": [
         "Greater Buenos Aires, Argentina",
         "I build backend systems in Go and Python. At Mercado Libre, I worked on inbound logistics across seven Latin American markets and helped migrate a live fulfillment system from Grails to Go. I also build developer tools and have taught Go to corporate engineering teams.",
-        "English (C1)"
+        "Native Spanish, English (C1)"
       ]
     },
     {
@@ -201,7 +201,8 @@
             "**Editors.** Developed two TypeScript workbenches using Web Components and Web Workers. Developers can switch between code and visual editing, select engine versions and zoom in up to 50,000×.",
             "**Cloud platform.** Shipped a subscription SaaS platform using Astro and Cloudflare Workers with Firebase authentication, JWT verification, idempotent Polar billing webhooks, D1 persistence and access controls for R2 assets.",
             "**Developer tools.** Developed an SDK for installing and verifying versioned tools. Built Workit in Go to synchronize 20+ repositories and track 48 dependencies. Automated checks with Go, Node.js and Playwright."
-          ]
+          ],
+          "period": "Dec 2026 - Present"
         },
         {
           "title": "[Cohesian](https://cohesian.org) — Knowledge Through Structure and Composition",

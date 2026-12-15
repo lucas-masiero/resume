@@ -1,9 +1,9 @@
 {
-  "input/resume.json": "3a184b32c6c5531d06e956cd0533a202651e3f76f204fbcdcbd321443be62f12",
+  "input/resume.json": "5008a9595bb70d823f799d5e25e0afc1d22c21b6d5618ae25bb63f3c3c61afc2",
   "cfg.toml": "a4b02e84ab8d912a0b8637aacff2ebe178d3a5da03ec3428f364f9974ecbd24d",
-  "data/profile/instance.json": "4cf9ece3ec8b7b4ebd9a7ae05a210591ca1ced2149a665e26fcd94f53eb2aa39",
-  "data/organizations/microships/instance.json": "788ce2f6e243a9d697077052ffe19b1010a16d5402909150890c4ed00ad392e9",
+  "data/profile/instance.json": "8aa61d49ae57a1854ebde35f4cb5f655000e180a897f11b24078595307b78060",
+  "data/organizations/microships/instance.json": "ffab8d10ff5e3dc10ce9412ba38429f591158b4bfae8789f4096d80372c4dc5e",
   "data/organizations/cohesian/instance.json": "3eed4084bdebf0790b0076ffdc5343c4ae87824eb3b3e18cde0372fc2945c4bf",
   "assets/profile.png": "8e0e64c612e74297359e3c3b12f5f90a8468d04c4f8ac633b1f6998111441b3a",
-  "output/resume.pdf": "5e59830ae01f5360eb98a6e335128eb9f47ad69e2aaea8bf5193f1645a4760e1"
+  "output/resume.pdf": "33919fa0481f6c20a63159bcb117ca565094ae44511ebfb8634e2d2596e98c1c"
 }

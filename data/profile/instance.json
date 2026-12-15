@@ -19,6 +19,10 @@
     "portrait": "assets/profile.png",
     "languages": [
       {
+        "name": "Spanish",
+        "proficiency": "Native"
+      },
+      {
         "name": "English",
         "proficiency": "C1"
       }
